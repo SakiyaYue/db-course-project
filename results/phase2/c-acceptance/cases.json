@@ -1,0 +1,1607 @@
+[
+  {
+    "id": "N01",
+    "role": "member",
+    "feature": "login-menu",
+    "input": {
+      "account": "membera"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Successful login and real catalog",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "Successful login and real catalog",
+    "request_ids": [
+      "f5bb80387712507c8c4aec8e",
+      "100e1b44700e12837671d1f0",
+      "153415bdb2d9e35b267ac3d8",
+      "b75de69572f79e45121e4b93"
+    ],
+    "screenshot": "screenshots/N01-member-login-menu-pass.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "N02",
+    "role": "member",
+    "feature": "multiorder-snapshots",
+    "input": {
+      "items": 2,
+      "quantities": [
+        1,
+        2
+      ],
+      "addon": true
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Two lines + addon + snapshots committed; stock delta equals saved consumption",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "I001": "98950.00",
+      "I002": "106370.00",
+      "I003": "120000.00",
+      "I004": "112000.00",
+      "I005": "105000.00",
+      "I006": "103950.00",
+      "I007": "107900.00",
+      "I008": "105000.00",
+      "I009": "90800.00"
+    },
+    "database_after": {
+      "I001": "98800.00",
+      "I002": "106280.00",
+      "I003": "120000.00",
+      "I004": "112000.00",
+      "I005": "105000.00",
+      "I006": "103900.00",
+      "I007": "107600.00",
+      "I008": "105000.00",
+      "I009": "90200.00"
+    },
+    "database_assertion": "Two lines + addon + snapshots committed; stock delta equals saved consumption",
+    "request_ids": [
+      "fbcddd98b3bc59e254eb1080",
+      "f5d72aba819a16d0923fe115",
+      "10b04a3c073537ca92b55eb4",
+      "3be42ed7176be02c43621ac4"
+    ],
+    "screenshot": "screenshots/N02-member-multiorder-snapshots-pass.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "N03",
+    "role": "clerk",
+    "feature": "work-detail",
+    "input": {
+      "order_id": "O44E732A6B"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Staff sees work order, specs, addon and consumption",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "Staff sees work order, specs, addon and consumption",
+    "request_ids": [
+      "e03970d4d92dbc24d76a5aad",
+      "f187b519a7c73e0ea01b58a2",
+      "6e0fab7aaad8c02832593631",
+      "55f62df88d942ad8bfe3601c"
+    ],
+    "screenshot": "screenshots/N03-clerk-work-detail-pass.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "N04",
+    "role": "clerk",
+    "feature": "advance-4",
+    "input": {
+      "order_id": "O44E732A6B",
+      "next_status": "制作中"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Database status matches action",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "Database status matches action",
+    "request_ids": [
+      "87bc2e53ec8124ad50163398",
+      "c553a47b68597e5d73c255f6",
+      "7613c9c0c5f5c79d356e9046"
+    ],
+    "screenshot": "screenshots/N04-clerk-advance-4-pass.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "N05",
+    "role": "clerk",
+    "feature": "advance-5",
+    "input": {
+      "order_id": "O44E732A6B",
+      "next_status": "待取餐"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Database status matches action",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "Database status matches action",
+    "request_ids": [
+      "4f95544a3baef1c7e7edda57",
+      "c86eb871b02c24d8be442b76",
+      "cb5eeb888bc73dbc2a8ff4b9"
+    ],
+    "screenshot": "screenshots/N05-clerk-advance-5-pass.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "N06",
+    "role": "clerk",
+    "feature": "advance-6",
+    "input": {
+      "order_id": "O44E732A6B",
+      "next_status": "已完成"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Database status matches action",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "Database status matches action",
+    "request_ids": [
+      "6a50c73e6b1f0b8a91f9e27d",
+      "0fdafcf0f532ae9314c81d60",
+      "4920090df42aa8fb20ad8bbe"
+    ],
+    "screenshot": "screenshots/N06-clerk-advance-6-pass.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F01",
+    "role": "clerk",
+    "feature": "repeat-complete",
+    "input": {
+      "order_id": "O44E732A6B"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "409; no second points award",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 164,
+        "sha256": "b88d18252098e66e84e470f94dcf83a2dcf6d1f4dbfe27c1cef1e061a25dca73"
+      },
+      "OrderItem": {
+        "rows": 175,
+        "sha256": "3613f00a416ddd661d87c2c48f9f66716af821f1704dc36ea23f0848b7055549"
+      },
+      "ItemSpec": {
+        "rows": 525,
+        "sha256": "286d481673ad6a09df688bc4a3181eb3e70eaae8608e2be9e6d56b20c8f7f5a5"
+      },
+      "ItemAddOn": {
+        "rows": 7,
+        "sha256": "39e663f16473c2c3de5274087f5ae9108d552bab7bc43fffdc8e05419867bd9a"
+      },
+      "OrderItemIngredient": {
+        "rows": 704,
+        "sha256": "652a171849a6ce55c05247a778da948832b0c3c070019643fbf16860b4917e97"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 52,
+        "sha256": "3872f8a71dc6b3c4a9e1ffd29bf345c7cde1ea9be2647c95b53835ce0d8fc41a"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 164,
+        "sha256": "b88d18252098e66e84e470f94dcf83a2dcf6d1f4dbfe27c1cef1e061a25dca73"
+      },
+      "OrderItem": {
+        "rows": 175,
+        "sha256": "3613f00a416ddd661d87c2c48f9f66716af821f1704dc36ea23f0848b7055549"
+      },
+      "ItemSpec": {
+        "rows": 525,
+        "sha256": "286d481673ad6a09df688bc4a3181eb3e70eaae8608e2be9e6d56b20c8f7f5a5"
+      },
+      "ItemAddOn": {
+        "rows": 7,
+        "sha256": "39e663f16473c2c3de5274087f5ae9108d552bab7bc43fffdc8e05419867bd9a"
+      },
+      "OrderItemIngredient": {
+        "rows": 704,
+        "sha256": "652a171849a6ce55c05247a778da948832b0c3c070019643fbf16860b4917e97"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 52,
+        "sha256": "3872f8a71dc6b3c4a9e1ffd29bf345c7cde1ea9be2647c95b53835ce0d8fc41a"
+      }
+    },
+    "database_assertion": "409; no second points award",
+    "request_ids": [
+      "6218be50c71bebce7c162056"
+    ],
+    "screenshot": "screenshots/F01-clerk-repeat-complete-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "N07",
+    "role": "member",
+    "feature": "refund",
+    "input": {
+      "order_id": "O5BFE651B8"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Cancelled; exact stock restoration",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "I001": "98800.00",
+      "I002": "106280.00",
+      "I003": "120000.00",
+      "I004": "112000.00",
+      "I005": "105000.00",
+      "I006": "103900.00",
+      "I007": "107600.00",
+      "I008": "105000.00",
+      "I009": "90200.00"
+    },
+    "database_after": {
+      "I001": "98800.00",
+      "I002": "106280.00",
+      "I003": "120000.00",
+      "I004": "112000.00",
+      "I005": "105000.00",
+      "I006": "103900.00",
+      "I007": "107600.00",
+      "I008": "105000.00",
+      "I009": "90200.00"
+    },
+    "database_assertion": "Cancelled; exact stock restoration",
+    "request_ids": [
+      "b93bb0b132968d8536b77626",
+      "5daa3209ea0953c0b3e0ead1",
+      "f41b5326539914d6bc66cfbd",
+      "ba55d34bfc00bfda42ca92e2",
+      "073d1640e51ecc968afd8b44",
+      "0efba7997b72e00aad5720bb",
+      "8228be6b139cb99d7e9260e3",
+      "4b6d7e29707d0bd3fb5391a9",
+      "b3841380f619cb74d5734365"
+    ],
+    "screenshot": "screenshots/N07-member-refund-pass.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F02",
+    "role": "member",
+    "feature": "repeat-refund",
+    "input": {
+      "order_id": "O5BFE651B8"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "409; no second stock return",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "409; no second stock return",
+    "request_ids": [
+      "ea6ff7e242927992d6931093"
+    ],
+    "screenshot": "screenshots/F02-member-repeat-refund-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F03",
+    "role": "customer",
+    "feature": "other-order",
+    "input": {
+      "order_id": "O44E732A6B"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "404; other buyer order hidden",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "404; other buyer order hidden",
+    "request_ids": [
+      "8b07fc34c6e7b5b7f3b4a893",
+      "e1244d00aa4952694776f590",
+      "432ff96a6503e66374bc71e4",
+      "677c5a3c071ee9a60a05aebb"
+    ],
+    "screenshot": "screenshots/F03-customer-other-order-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F04",
+    "role": "customer",
+    "feature": "other-refund",
+    "input": {
+      "order_id": "O44E732A6B"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "403; no database changes",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "403; no database changes",
+    "request_ids": [
+      "59fe538f727d9c65ed4998db"
+    ],
+    "screenshot": "screenshots/F04-customer-other-refund-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F05",
+    "role": "customer",
+    "feature": "staff-page",
+    "input": {},
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "403 even with direct URL",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "403 even with direct URL",
+    "request_ids": [
+      "5bd6974a9603383d4fd10734"
+    ],
+    "screenshot": "screenshots/F05-customer-staff-page-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F06",
+    "role": "anonymous",
+    "feature": "protected-page",
+    "input": {},
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Redirect to login",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "Redirect to login",
+    "request_ids": [
+      "34e62883e4969fe04b3efb5c",
+      "d74cd9623522bda0e56f058c"
+    ],
+    "screenshot": "screenshots/F06-anonymous-protected-page-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F07",
+    "role": "clerk",
+    "feature": "stock-write",
+    "input": {},
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "403; hidden-button bypass denied",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "403; hidden-button bypass denied",
+    "request_ids": [
+      "5401569b7c27f3898704e14d",
+      "db5563ec3c4a6358e608fa7d",
+      "f48d98fca334c5a026bcc8b2",
+      "65563e9062062c016e5d5904"
+    ],
+    "screenshot": "screenshots/F07-clerk-stock-write-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F08",
+    "role": "clerk",
+    "feature": "price-write",
+    "input": {},
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "403; management write denied",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "403; management write denied",
+    "request_ids": [
+      "b9d8909315fdf949c2c0d342"
+    ],
+    "screenshot": "screenshots/F08-clerk-price-write-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F09",
+    "role": "clerk",
+    "feature": "salary-read",
+    "input": {},
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "403; no salary exposed",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "403; no salary exposed",
+    "request_ids": [
+      "4d32e25aa386a1c08ab5b05f"
+    ],
+    "screenshot": "screenshots/F09-clerk-salary-read-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F10",
+    "role": "customer",
+    "feature": "missing-spec",
+    "input": {
+      "product_id": "P001",
+      "quantity": 1,
+      "specs": [],
+      "addons": []
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "400 with friendly message; all business state unchanged",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "400 with friendly message; all business state unchanged",
+    "request_ids": [
+      "00807241f09ebe1af915d099",
+      "d799a8467bb604884826c351",
+      "6ceafd931d9cb6aed70783a5",
+      "458b1526121a32737149cb0c",
+      "53bc89c815b5c05961e0ac85"
+    ],
+    "screenshot": "screenshots/F10-customer-missing-spec-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F11",
+    "role": "customer",
+    "feature": "invalid-spec",
+    "input": {
+      "product_id": "P001",
+      "quantity": 1,
+      "specs": [
+        "S007",
+        "S004",
+        "S999"
+      ],
+      "addons": []
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "400 with friendly message; all business state unchanged",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "400 with friendly message; all business state unchanged",
+    "request_ids": [
+      "8e4834152a678519567acf95",
+      "d52d7c6a92007c8e4f1ffa93"
+    ],
+    "screenshot": "screenshots/F11-customer-invalid-spec-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F12",
+    "role": "customer",
+    "feature": "stock-rollback",
+    "input": {
+      "items": 2,
+      "forced_stock": 0
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "409; no partial rows, deduction or points",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "fe9e107a669e395fa2f4a35069b5a09f7a7f53b3a45ef12150a245d283e22953"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "fe9e107a669e395fa2f4a35069b5a09f7a7f53b3a45ef12150a245d283e22953"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "409; no partial rows, deduction or points",
+    "request_ids": [
+      "1f4dcaa34d5d6f8fb8a7bd32",
+      "14ac5e1a70fdf9804c7e6e3e"
+    ],
+    "screenshot": "screenshots/F12-customer-stock-rollback-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F13",
+    "role": "customer",
+    "feature": "sql-injection",
+    "input": {
+      "input": "malformed order id with SQL fragment"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "404; no SQL fragment exposed, state unchanged",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "404; no SQL fragment exposed, state unchanged",
+    "request_ids": [
+      "e6399a9b2b5f6e520079c2d1"
+    ],
+    "screenshot": "screenshots/F13-customer-sql-injection-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F14",
+    "role": "manager",
+    "feature": "invalid-time",
+    "input": {},
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Friendly time-range message; no schedule written",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "Friendly time-range message; no schedule written",
+    "request_ids": [
+      "6de08deb6757a9395930b61e",
+      "7f631d39ea9dc4b027a19056",
+      "0a34a5e2cd861b79665af7f8",
+      "49eb267079777c0f6cd06426",
+      "77a40b168b1310a9a3e7c702"
+    ],
+    "screenshot": "screenshots/F14-manager-invalid-time-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F15",
+    "role": "manager",
+    "feature": "foreign-key",
+    "input": {
+      "ingredient_id": "NOEXIST"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Constraint conflict translated to friendly 409",
+    "actual": "PASS: assertions verified",
+    "database_before": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_after": {
+      "SalesOrder": {
+        "rows": 165,
+        "sha256": "6723c9344ca5e9cb6d9cd83e23ba9b90dd6ca148d13d06c840aab1603cb2eb68"
+      },
+      "OrderItem": {
+        "rows": 177,
+        "sha256": "a13d02d386e2406d3e2d2da4bd86b1270fd551d947cac118e6bea759686dd2f5"
+      },
+      "ItemSpec": {
+        "rows": 531,
+        "sha256": "8ff0c2b223763c413ab9c7ea8ae2fa959e377a37071edaf234b55373c9547f87"
+      },
+      "ItemAddOn": {
+        "rows": 8,
+        "sha256": "2c8e26538784738ed8dc97fb615529e0ef368c94ecdb7e5c94c1803b6a1c6e09"
+      },
+      "OrderItemIngredient": {
+        "rows": 713,
+        "sha256": "4760be480af99ef31fcb463bfe0ebf240260867fa6e0e47a9d1a8cf58eda3941"
+      },
+      "Ingredient": {
+        "rows": 9,
+        "sha256": "48bac4baf7827370a44525563e98a8f3e41bf6030f4e183b70919497bd5bcb59"
+      },
+      "Member": {
+        "rows": 4,
+        "sha256": "fb0ca9380e9a9d703bdfcf6a5c0c10a0bfbee341556e60f768359994dfa233ec"
+      },
+      "Product": {
+        "rows": 4,
+        "sha256": "4355ea12d7e5f90e486e7a56e904599cb6a9cfee7454d63ce7a9f40590fc3464"
+      },
+      "DutyRoster": {
+        "rows": 5,
+        "sha256": "bfcf4683db1de8df419e1259402fecd3b1fcd97ddc7e2e84283029f96fe045bb"
+      },
+      "AddOn": {
+        "rows": 3,
+        "sha256": "b35bfdefc6274501cb23f768f6c063fb0bb5623e3f0c058ce102c9ca6fafab04"
+      },
+      "WebOrderRequest": {
+        "rows": 53,
+        "sha256": "07e487ef8a0d29453ef5cf3a7f28ba137da06ca628995275df0113c703d320f9"
+      }
+    },
+    "database_assertion": "Constraint conflict translated to friendly 409",
+    "request_ids": [
+      "09f4904b9fcfbfc65f832891",
+      "24f3008bb60b12bbdc63e348"
+    ],
+    "screenshot": "screenshots/F15-manager-foreign-key-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  },
+  {
+    "id": "F16",
+    "role": "anonymous",
+    "feature": "database-offline",
+    "input": {
+      "fault": "injected connection failure"
+    },
+    "precondition": "Test v1.0 + B/C interfaces; synthetic demo accounts",
+    "expected": "Friendly 503, no diagnostics leak",
+    "actual": "PASS: assertions verified",
+    "database_before": null,
+    "database_after": null,
+    "database_assertion": "Friendly 503, no diagnostics leak",
+    "request_ids": [
+      "ef0977372c680678f90de145"
+    ],
+    "screenshot": "screenshots/F16-anonymous-database-offline-rejected.png",
+    "audit": "logs/00-all-requests-pass.json"
+  }
+]

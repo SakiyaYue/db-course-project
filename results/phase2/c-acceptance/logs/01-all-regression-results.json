@@ -1,0 +1,1416 @@
+{
+  "exit_code": 0,
+  "passed": 235,
+  "results": [
+    {
+      "test": "tests/test_admin.py::test_manager_stats",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.4263
+    },
+    {
+      "test": "tests/test_admin.py::test_manager_pages_render",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.4452
+    },
+    {
+      "test": "tests/test_admin.py::test_ingredients_and_employees",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2086
+    },
+    {
+      "test": "tests/test_admin.py::test_find_member_by_phone",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.1957
+    },
+    {
+      "test": "tests/test_admin.py::test_adjust_stock_roundtrip",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2036
+    },
+    {
+      "test": "tests/test_admin.py::test_customer_cannot_access_admin",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2511
+    },
+    {
+      "test": "tests/test_auth.py::test_login_page",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0059
+    },
+    {
+      "test": "tests/test_auth.py::test_login_with_wrong_password_rejected",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.203
+    },
+    {
+      "test": "tests/test_auth.py::test_login_success_sets_role",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.224
+    },
+    {
+      "test": "tests/test_auth.py::test_member_login_exposes_own_member",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2574
+    },
+    {
+      "test": "tests/test_auth.py::test_logout_clears_session",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.211
+    },
+    {
+      "test": "tests/test_auth.py::test_api_requires_login",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2095
+    },
+    {
+      "test": "tests/test_auth.py::test_post_requires_csrf",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_auth.py::test_bumped_session_version_rejects_old_session",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.4389
+    },
+    {
+      "test": "tests/test_auth.py::test_protected_page_redirects_to_login",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0022
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_driver_pool_is_disabled_before_connect",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_connection_closes_when_business_code_raises",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.001
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_failed_impersonation_closes_cursor",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0022
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_impersonation_reverts_after_business_failure",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0014
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_untrusted_principal_never_executes_sql",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_connection_failure_becomes_friendly_503",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0008
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_item_collision_regenerates_order_and_all_item_references",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0013
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_unrelated_unique_conflict_is_not_retried",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0009
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_order_collision_retry_is_bounded",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0008
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_database_errors_hide_sql_details[547-constraint_violation-409]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_database_errors_hide_sql_details[229-permission_denied-403]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_database_errors_hide_sql_details[52016-stock_insufficient-409]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_database_errors_hide_sql_details[52105-refund_other-403]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_database_errors_hide_sql_details[52700-session_invalid-401]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_injection_string_is_bound_for_order_lookup",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0072
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_json_is_bound_instead_of_interpolated",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.002
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_dao_closes_cursor_when_driver_raises",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_service_rejects_direct_caller_with_wrong_sql_role",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_revert_failure_discards_connection",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_pending_transaction_prevents_collision_retry",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_result_reader_skips_rowcount_and_drains_deferred_error",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_common_query_closes_cursor_after_deferred_sql_error",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0019
+    },
+    {
+      "test": "tests/test_backend_unit.py::test_second_close_error_does_not_mask_identity_cleanup_failure",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0019
+    },
+    {
+      "test": "tests/test_c_duplicate_order.py::test_duplicate_order_id_rolls_back_in_real_sql",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3593
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[products]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.243
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2064
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[employees]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2106
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2109
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[product-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2039
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2058
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2074
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[addons]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2091
+    },
+    {
+      "test": "tests/test_c_pages.py::test_manager_forms_render[duty-rosters]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2288
+    },
+    {
+      "test": "tests/test_c_pages.py::test_non_manager_page_and_post_denied[guesta]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.5059
+    },
+    {
+      "test": "tests/test_c_pages.py::test_non_manager_page_and_post_denied[membera]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2903
+    },
+    {
+      "test": "tests/test_c_pages.py::test_non_manager_page_and_post_denied[clerk1]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.4735
+    },
+    {
+      "test": "tests/test_c_pages.py::test_profile_and_role_navigation",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.9686
+    },
+    {
+      "test": "tests/test_c_pages.py::test_history_pages_and_empty_filters",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3263
+    },
+    {
+      "test": "tests/test_c_pages.py::test_form_write_edit_prg_and_failure_retains_values",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3076
+    },
+    {
+      "test": "tests/test_c_pages.py::test_maintenance_failure_is_safe_and_keeps_input",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.1538
+    },
+    {
+      "test": "tests/test_c_pages.py::test_database_unavailable_page_is_safe",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_c_pages.py::test_expired_session_redirects_to_login",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.1355
+    },
+    {
+      "test": "tests/test_c_pages.py::test_anonymous_redirect_and_csrf",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0027
+    },
+    {
+      "test": "tests/test_checkout_unit.py::test_checkout_presents_multi_item_and_payment_controls",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0074
+    },
+    {
+      "test": "tests/test_checkout_unit.py::test_html_error_retains_basket_payment_and_request_token",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0045
+    },
+    {
+      "test": "tests/test_checkout_unit.py::test_form_contract_preserves_multiple_items_and_payment_failure",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_web_identity_direct_sql_is_denied[web_member_a-UPDATE dbo.Member SET points = points WHERE member_id = 'M001']",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0043
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_web_identity_direct_sql_is_denied[web_clerk-EXEC teabar_api.usp_AdjustStock 'I001', N'\\u8865\\u5e93', 1]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.002
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_web_identity_direct_sql_is_denied[web_clerk-SELECT salary FROM dbo.Employee]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0274
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_web_identity_direct_sql_is_denied[web_clerk-UPDATE dbo.Product SET base_price = base_price WHERE product_id = 'P001']",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0036
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_web_identity_direct_sql_is_denied[web_manager-UPDATE dbo.OrderItem SET product_name_snapshot = product_name_snapshot]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0223
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_web_identity_direct_sql_is_denied[web_manager-DELETE FROM dbo.SalesOrder WHERE 1 = 0]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0106
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_web_identity_direct_sql_is_denied[web_guest_a-SELECT password_hash FROM teabar_auth.WebAccount]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0073
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_web_identity_direct_sql_is_denied[web_guest_a-EXECUTE AS USER = 'web_manager']",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.003
+    },
+    {
+      "test": "tests/test_database_permissions.py::test_clerk_post_stock_write_is_denied",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3155
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_staff_refund_snapshot_and_repeat[clerk1]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.8408
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_staff_refund_snapshot_and_repeat[manager1]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.4726
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_staff_cannot_refund_non_queue[\\u5236\\u4f5c\\u4e2d]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.474
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_staff_cannot_refund_non_queue[\\u5f85\\u53d6\\u9910]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3189
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_staff_cannot_refund_non_queue[\\u5df2\\u5b8c\\u6210]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3033
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_consumption_isolated_in_http_and_sql[guesta-guestb-web_guest_b]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.5342
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_consumption_isolated_in_http_and_sql[membera-memberb-web_member_b]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3568
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_complete_history_and_snapshots",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.5929
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_history_and_manager_member_route_reject_other_roles[guesta]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2355
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_history_and_manager_member_route_reject_other_roles[membera]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2307
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_history_and_manager_member_route_reject_other_roles[clerk1]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2137
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_manager_member_alias_and_no_truncation",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2469
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_staff_html_refund",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.5857
+    },
+    {
+      "test": "tests/test_handoff_gaps.py::test_anonymous_history_requires_login",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0018
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_invalid_fields_do_not_reach_dao[name-\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57\\u5b57]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_invalid_fields_do_not_reach_dao[name-\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_invalid_fields_do_not_reach_dao[name-value2]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_invalid_fields_do_not_reach_dao[phone-1234567]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_invalid_fields_do_not_reach_dao[phone-23800000000]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_invalid_fields_do_not_reach_dao[phone-\\uff113800000000]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_invalid_fields_do_not_reach_dao[phone-13800000000]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_invalid_fields_do_not_reach_dao[phone-138000000000]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_exact_name_boundary_and_trim",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params0]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params1]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params2]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0006
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params3]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params4]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params5]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0008
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params6]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params7]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params8]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params9]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_rejects_bad_filters[params10]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_date_end_is_inclusive_and_pagination_bounded",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_filter_values_are_parameters",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0095
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_service_is_manager_only[customer]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_service_is_manager_only[member]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_history_service_is_manager_only[clerk]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_handoff_gaps_unit.py::test_member_save_drains_deferred_errors",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0009
+    },
+    {
+      "test": "tests/test_idempotency.py::test_same_token_replays_same_order_without_second_stock_deduction",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.5482
+    },
+    {
+      "test": "tests/test_idempotency.py::test_same_token_different_payload_is_conflict_without_write",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.1971
+    },
+    {
+      "test": "tests/test_idempotency.py::test_same_token_is_scoped_to_authenticated_buyer",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.4519
+    },
+    {
+      "test": "tests/test_idempotency.py::test_failed_payment_does_not_consume_request_token",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.7746
+    },
+    {
+      "test": "tests/test_idempotency.py::test_concurrent_same_token_commits_once_across_independent_sessions",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.1808
+    },
+    {
+      "test": "tests/test_idempotency.py::test_request_tokens_are_case_sensitive",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.1736
+    },
+    {
+      "test": "tests/test_maintenance_integration.py::test_nine_management_resources_with_rollback",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2869
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[products]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.001
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0018
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[employees]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0009
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0009
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[product-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0017
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[addons]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.002
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_all_nine_bind_parameters_and_close[duty-rosters]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0014
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[base_price-NaN]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[base_price-Infinity]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0006
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[base_price-1.001]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[base_price-100000000]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[base_price-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[base_price--1]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[product_id-x';--]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0006
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[product_name-value7]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[product_name-\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600\\U0001f600]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[product_name- ]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[status-\\u505c\\u7528]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_bad_inputs_never_reach_write[stock-100]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_remove_requires_boolean_and_sends_null_amount[recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_remove_requires_boolean_and_sends_null_amount[specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0012
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_invalid_duty_times[changes0]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_invalid_duty_times[changes1]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_invalid_duty_times[changes2]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_invalid_duty_times[changes3]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_reads_include_inactive_rows_and_serialize_decimal",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0014
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_composite_detail_and_missing_record",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.001
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_deferred_database_error_is_not_success",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.001
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-products]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-employees]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-product-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-addons]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[customer-duty-rosters]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-products]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-employees]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-product-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-addons]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[member-duty-rosters]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-products]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-employees]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-product-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-addons]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_direct_services_reject_non_managers[clerk-duty-rosters]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[products]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0068
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0069
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[employees]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0061
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0077
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[product-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0086
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0077
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0064
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[addons]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0079
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_roundtrip_dispatch_and_csrf[duty-rosters]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0075
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[products]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.005
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0037
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[employees]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0036
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0044
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[product-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.004
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0041
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0045
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[addons]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0037
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_clerk_cannot_read_or_write[duty-rosters]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0045
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_http_malformed_payload_and_duplicate_filter",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0051
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[products]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0015
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[employees]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.001
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0013
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[product-specifications]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0009
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[recipes]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0009
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[specification-ingredients]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0011
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[addons]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0008
+    },
+    {
+      "test": "tests/test_maintenance_unit.py::test_anonymous_requests_require_login[duty-rosters]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0012
+    },
+    {
+      "test": "tests/test_menu.py::test_menu_api_returns_available_catalog",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2123
+    },
+    {
+      "test": "tests/test_menu.py::test_menu_page_renders",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2501
+    },
+    {
+      "test": "tests/test_menu.py::test_anonymous_can_browse_menu_but_not_checkout",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0457
+    },
+    {
+      "test": "tests/test_observability_unit.py::test_non_development_requires_explicit_secret[demo]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004
+    },
+    {
+      "test": "tests/test_observability_unit.py::test_non_development_requires_explicit_secret[test]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_observability_unit.py::test_non_development_requires_explicit_secret[production]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_observability_unit.py::test_development_secret_is_random_per_config_load",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_observability_unit.py::test_example_secrets_are_rejected[dev-only-insecure-key]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002
+    },
+    {
+      "test": "tests/test_observability_unit.py::test_example_secrets_are_rejected[dev-only-change-me]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003
+    },
+    {
+      "test": "tests/test_observability_unit.py::test_business_error_audit_has_context_but_not_sensitive_input",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0033
+    },
+    {
+      "test": "tests/test_observability_unit.py::test_health_response_does_not_disclose_database_login",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0012
+    },
+    {
+      "test": "tests/test_orders.py::test_place_order_and_read_back",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.9616
+    },
+    {
+      "test": "tests/test_orders.py::test_refund_queue_order_and_repeat_rejected",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3218
+    },
+    {
+      "test": "tests/test_orders.py::test_order_isolated_between_buyers",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.5067
+    },
+    {
+      "test": "tests/test_orders.py::test_payment_failure_creates_no_order",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2267
+    },
+    {
+      "test": "tests/test_orders.py::test_payload_validation",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.321
+    },
+    {
+      "test": "tests/test_orders.py::test_database_validation_errors",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2949
+    },
+    {
+      "test": "tests/test_orders.py::test_stock_insufficient_rolls_back",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.6891
+    },
+    {
+      "test": "tests/test_orders.py::test_multiple_items_commit_snapshots_and_refund_exactly",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.627
+    },
+    {
+      "test": "tests/test_orders.py::test_other_buyer_cannot_refund_order",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.6599
+    },
+    {
+      "test": "tests/test_orders.py::test_member_cannot_read_or_refund_other_members_order",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.5323
+    },
+    {
+      "test": "tests/test_orders.py::test_injection_string_never_changes_database",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2
+    },
+    {
+      "test": "tests/test_web_compatibility.py::test_legal_login_names_pass_constraint_and_credential_query[a_b]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0051
+    },
+    {
+      "test": "tests/test_web_compatibility.py::test_legal_login_names_pass_constraint_and_credential_query[a-b]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0022
+    },
+    {
+      "test": "tests/test_web_compatibility.py::test_legal_login_names_pass_constraint_and_credential_query[abc]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0026
+    },
+    {
+      "test": "tests/test_web_compatibility.py::test_legal_login_names_pass_constraint_and_credential_query[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0055
+    },
+    {
+      "test": "tests/test_web_compatibility.py::test_json_ids_allow_documented_underscore_and_hyphen",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.3134
+    },
+    {
+      "test": "tests/test_work.py::test_clerk_advances_order_to_completed",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.6708
+    },
+    {
+      "test": "tests/test_work.py::test_work_order_detail_includes_consumption",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.4763
+    },
+    {
+      "test": "tests/test_work.py::test_work_pages_for_staff",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.5924
+    },
+    {
+      "test": "tests/test_work.py::test_customer_cannot_advance_order",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2411
+    },
+    {
+      "test": "tests/test_work.py::test_clerk_cannot_access_admin",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.2394
+    },
+    {
+      "test": "tests/test_work.py::test_member_points_awarded_on_completion",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.4702
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "order_id": "O44E732A6B",
+  "items": [
+    {
+      "item_id": "IBBE7C4DEE",
+      "product_id": "P001",
+      "quantity": 2,
+      "base_price_snapshot": "6.00",
+      "unit_price": "6.00",
+      "sub_amount": "12.00"
+    },
+    {
+      "item_id": "ICD92D6086",
+      "product_id": "P001",
+      "quantity": 1,
+      "base_price_snapshot": "6.00",
+      "unit_price": "7.00",
+      "sub_amount": "7.00"
+    }
+  ],
+  "consumption": [
+    {
+      "ingredient_id": "I001",
+      "amount": "150.00"
+    },
+    {
+      "ingredient_id": "I002",
+      "amount": "90.00"
+    },
+    {
+      "ingredient_id": "I006",
+      "amount": "50.00"
+    },
+    {
+      "ingredient_id": "I007",
+      "amount": "300.00"
+    },
+    {
+      "ingredient_id": "I009",
+      "amount": "600.00"
+    }
+  ],
+  "stock_before": {
+    "I001": "98950.00",
+    "I002": "106370.00",
+    "I003": "120000.00",
+    "I004": "112000.00",
+    "I005": "105000.00",
+    "I006": "103950.00",
+    "I007": "107900.00",
+    "I008": "105000.00",
+    "I009": "90800.00"
+  },
+  "stock_after": {
+    "I001": "98800.00",
+    "I002": "106280.00",
+    "I003": "120000.00",
+    "I004": "112000.00",
+    "I005": "105000.00",
+    "I006": "103900.00",
+    "I007": "107600.00",
+    "I008": "105000.00",
+    "I009": "90200.00"
+  },
+  "points_before": 139,
+  "specs": [
+    {
+      "item_id": "IBBE7C4DEE",
+      "spec_type": "杯型",
+      "spec_id": "S007",
+      "spec_name_snapshot": "中杯",
+      "price_delta_snapshot": "0.00"
+    },
+    {
+      "item_id": "IBBE7C4DEE",
+      "spec_type": "糖度",
+      "spec_id": "S001",
+      "spec_name_snapshot": "正常糖",
+      "price_delta_snapshot": "0.00"
+    },
+    {
+      "item_id": "IBBE7C4DEE",
+      "spec_type": "温度",
+      "spec_id": "S004",
+      "spec_name_snapshot": "正常冰",
+      "price_delta_snapshot": "0.00"
+    },
+    {
+      "item_id": "ICD92D6086",
+      "spec_type": "杯型",
+      "spec_id": "S007",
+      "spec_name_snapshot": "中杯",
+      "price_delta_snapshot": "0.00"
+    },
+    {
+      "item_id": "ICD92D6086",
+      "spec_type": "糖度",
+      "spec_id": "S001",
+      "spec_name_snapshot": "正常糖",
+      "price_delta_snapshot": "0.00"
+    },
+    {
+      "item_id": "ICD92D6086",
+      "spec_type": "温度",
+      "spec_id": "S004",
+      "spec_name_snapshot": "正常冰",
+      "price_delta_snapshot": "0.00"
+    }
+  ],
+  "addons": [
+    {
+      "item_id": "ICD92D6086",
+      "addon_id": "A001",
+      "addon_name_snapshot": "加芋圆",
+      "price_snapshot": "1.00"
+    }
+  ],
+  "points_after_complete": 158
+}
