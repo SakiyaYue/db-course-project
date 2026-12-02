@@ -8,11 +8,11 @@ import re
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
-DOCS = ROOT / "docs/phase2/06-normalization"
+DOCS = ROOT / "doc/数据库"
 
 
 def read_schema():
-    sql = (ROOT / "db_creation.sql").read_text(encoding="utf-8-sig")
+    sql = (ROOT / "database/baseline/db_creation.sql").read_text(encoding="utf-8-sig")
     tables = {}
     for name, body in re.findall(r"CREATE TABLE (\w+)\s*\((.*?)\n\);", sql, re.S):
         columns = []
@@ -123,8 +123,8 @@ def column_marks(table, column):
 
 
 def dictionary(tables):
-    lines = ["# v1.0 数据字典", "", "日期：2026-11-07。状态：**目标结构文档，未迁移安装。**", "",
-             "依据冻结的 `db_creation.sql`、`constraint.sql`、`role.sql`，加上[目标模式](v1.0目标模式与对象变更.md)中的 WebAccount 增量。历史草稿和 v0.1 文档保留，不用它们代替本目标字典。", "",
+    lines = ["# v1.0 数据字典", "", "范围：v1.0 迁移后的 17 表结构。", "",
+             "依据 database/baseline 中的 `db_creation.sql`、`constraint.sql`、`role.sql`，加上[目标模式](模式与ER图.md)中的 WebAccount 增量。", "",
              "## 1. 通用约定", "",
              "ID沿用VARCHAR(10)，金额/用量使用DECIMAL(10,2)，规格系数DECIMAL(5,2)。中文文本使用NVARCHAR；业务时间沿用DATETIME2(0)及现有门店时间语义，不因开发者机器时区改变冻结订单。", "",
              "PK为主码；UK为额外唯一约束的参与列，复合唯一性按候选码行解释；CK-derived表示约束推导候选码，不代表新增SQL CHECK或UNIQUE。所有现有PK/UK/FK/CHECK保留，FK/CHECK须启用且受信任，不新增级联删除。标识及已约束名称继续执行现有非空白检查。", "",
@@ -150,9 +150,9 @@ def dictionary(tables):
               "| DF_WebAccount_SessionVersion / CK_WebAccount_SessionVersion | session_version默认1且>0；账号安全信息变化时递增，旧会话失效；溢出应拒绝而非重置旧版本 |", "",
               "WebAccount不保存明文密码、真实连接秘密、购买身份编号或重复数据库用户名。账号启用不等于数据库用户有效；两个认证过程必须核查跨对象映射。目标角色与SID的维护均为管理员操作，业务角色不得直接读取或修改账号表。", "",
               "## 4. 索引、接口与模型来源", "",
-              "新增三个查询索引、三项新增过程、核心下单升级及安全主体详见[对象变更清单](v1.0目标模式与对象变更.md)和[接口约定](v1.0数据库接口约定.md)。既有6个额外UNIQUE加上WebAccount的2个，目标为8个；推导候选码不计作新UNIQUE。", "",
-              "ER可编辑源和PNG见[ER目录](../../../design/er/v1.0/README.md)。本字典不把目标对象描述为已存在，不以新增演示账号行数覆盖232行业务基准。", ""]
-    (DOCS / "v1.0数据字典.md").write_text("\n".join(lines), encoding="utf-8")
+              "新增三个查询索引、三项新增过程、核心下单升级及安全主体详见[对象变更清单](模式与ER图.md)和[接口约定](数据库接口.md)。既有6个额外UNIQUE加上WebAccount的2个，目标为8个；推导候选码不计作新UNIQUE。", "",
+              "ER 可编辑源和 PNG 见[ER 图](模式与ER图.md#6-er-图)。字典覆盖迁移后的 17 表结构。Web 初始化增加 WebOrderRequest 与本人消耗视图，最终应用结构以数据库安装脚本为准。", ""]
+    (DOCS / "数据字典.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def diagrams(tables):

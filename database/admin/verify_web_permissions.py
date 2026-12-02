@@ -13,7 +13,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--server',default='localhost')
     parser.add_argument('--database',choices=['TeabarDB_Phase2_Test','TeabarDB_Phase2_Work'],default='TeabarDB_Phase2_Test')
-    parser.add_argument('--output',type=Path,default=ROOT/'results/phase2/web/2026-11-07-fixes/web-permissions.txt')
+    parser.add_argument('--output',type=Path,default=ROOT/'local-results/web-permissions.txt')
     args=parser.parse_args()
     conn=pyodbc.connect(connection_string(args.server,args.database,'ODBC Driver 18 for SQL Server'),autocommit=True,timeout=5)
     results=[]

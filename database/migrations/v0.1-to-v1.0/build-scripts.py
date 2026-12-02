@@ -6,6 +6,7 @@ import re
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
+BASELINE=ROOT/'database/baseline'
 REG=ROOT/'database/regression'
 
 def literal(s): return "N'"+s.replace("'","''")+"'"
@@ -18,9 +19,9 @@ def values(name,columns,rows):
         return literal(v)
     return 'DECLARE '+name+' TABLE('+columns+');\nINSERT '+name+' VALUES\n'+',\n'.join('('+','.join(map(value,row))+')' for row in rows)+';\n'
 
-role=read(ROOT/'role.sql')
-constraint=read(ROOT/'constraint.sql')
-creation=read(ROOT/'db_creation.sql')
+role=read(BASELINE/'role.sql')
+constraint=read(BASELINE/'constraint.sql')
+creation=read(BASELINE/'db_creation.sql')
 modules={m.group(2):m.group(0).replace("''","'") for m in re.finditer(
     r'CREATE OR ALTER (PROCEDURE|VIEW|FUNCTION) (\w+\.\w+).*?(?=\'\);)',role,re.S)}
 core=modules['teabar_api.usp_PlacePaidOrder']
@@ -89,7 +90,7 @@ manifest+=values('@expected_defaults','table_name SYSNAME,column_name SYSNAME',d
 required=[]
 for name,definition in modules.items():
     required.append((*name.split('.'),'P' if ' PROCEDURE ' in definition else 'V' if ' VIEW ' in definition else 'IF'))
-for name in re.findall(r'CREATE OR ALTER VIEW\s+(dbo\.\w+)',read(ROOT/'view.sql')):required.append((*name.split('.'),'V'))
+for name in re.findall(r'CREATE OR ALTER VIEW\s+(dbo\.\w+)',read(BASELINE/'view.sql')):required.append((*name.split('.'),'V'))
 assert len(required)==45,len(required)
 manifest+=values('@expected_modules','schema_name SYSNAME,object_name SYSNAME,object_type VARCHAR(2)',required)
 manifest+=values('@expected_roles','role_name SYSNAME',[(x,) for x in ['teabar_customer','teabar_member','teabar_clerk','teabar_manager']])

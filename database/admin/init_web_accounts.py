@@ -14,7 +14,7 @@
 3. 为 4 个购买者用户写入 teabar_auth.PrincipalBinding（复用演示会员/游客身份）。
 4. 为 6 个账号写入 teabar_auth.WebAccount（ werkzeug 加盐哈希，不存明文）。
 
-设计依据：docs/phase2/06-normalization/v1.0数据库接口约定.md 第 3 节。
+设计依据：doc/数据库/数据库接口.md 第 3 节。
 本机实例为"仅 Windows 身份验证"，因此不创建 SQL 登录；应用以 Windows
 集成身份连接，业务调用通过 EXECUTE AS USER 切换到 web_* 身份。
 
@@ -44,7 +44,7 @@ from werkzeug.security import generate_password_hash
 DEFAULT_DRIVER = "ODBC Driver 18 for SQL Server"
 DEFAULT_SERVER = "localhost"
 DEFAULT_DATABASE = "TeabarDB_Phase2_Work"
-ALLOWED_DATABASES = {"TeabarDB_Phase2_Work", "TeabarDB_Phase2_Test"}
+ALLOWED_DATABASES = {"TeabarDB_Phase2_Work", "TeabarDB_Phase2_Test", "TeabarDB_Phase2_Verify"}
 
 APP_ROLE = "teabar_web_app"
 WEB_ROLES = ("teabar_customer", "teabar_member", "teabar_clerk", "teabar_manager")
@@ -313,7 +313,7 @@ def main(argv: list[str] | None = None) -> int:
             print("[dry-run] 已回滚，未写入数据库。")
         else:
             conn.commit()
-            print("[完成] 初始化已提交。演示账号密码见 docs/phase2/07-web/演示账号与初始化.md。")
+            print("[完成] 初始化已提交。演示账号密码见 doc/使用/操作手册.md。")
     except Exception:
         conn.rollback()
         raise

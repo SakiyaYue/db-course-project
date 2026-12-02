@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-# 接口约定（docs/phase2/06-normalization/v1.0数据库接口约定.md）第 2.3 节
+# 接口约定（doc/数据库/数据库接口.md）第 2.3 节
 DB_ERROR_MAP: dict[int, tuple[str, str, int]] = {
     52102: ("order_out_of_scope", "订单不在当前工作查询范围。", 403),
     52107: ("consumption_snapshot_missing", "订单缺少原料消耗快照，无法退款。", 409),

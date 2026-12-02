@@ -1,8 +1,9 @@
-"""从零创建独立 Work/Test 库，拒绝覆盖已有库；永不重建冻结源 TeabarDB。
+"""从零创建独立 Work/Test/Verify 库，拒绝覆盖已有库；永不重建冻结源 TeabarDB。
 
 管理员运行：python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Test
 干净演示库：python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Work
-包含演示账号初始化及 B Web 扩展；已有测试库应直接运行 pytest，不重复建库。
+全新安装验收：python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Verify
+包含演示账号和 Web 扩展初始化；已有测试库应直接运行 pytest，不重复建库。
 """
 from __future__ import annotations
 import argparse
@@ -15,8 +16,9 @@ from pathlib import Path
 import pyodbc
 
 ROOT = Path(__file__).resolve().parents[2]
+BASELINE = ROOT / "database/baseline"
 TARGET = "TeabarDB_Phase2_Test"
-ALLOWED_TARGETS = ("TeabarDB_Phase2_Test", "TeabarDB_Phase2_Work")
+ALLOWED_TARGETS = ("TeabarDB_Phase2_Test", "TeabarDB_Phase2_Work", "TeabarDB_Phase2_Verify")
 GO = re.compile(r"^\s*GO\s*(?:--.*)?$", re.MULTILINE | re.IGNORECASE)
 
 def connection_string(server, database, driver):
@@ -61,9 +63,10 @@ def main():
     parser.add_argument('--server',default='localhost')
     parser.add_argument('--database',choices=ALLOWED_TARGETS,default=TARGET)
     parser.add_argument('--driver',default='ODBC Driver 18 for SQL Server')
-    parser.add_argument('--output',type=Path,default=ROOT/'results/phase2/web/2026-11-07-fixes/database-setup.txt')
+    parser.add_argument('--output',type=Path)
     args=parser.parse_args()
     target=args.database
+    output=args.output or ROOT/'local-results'/f'{target}-setup.txt'
     pyodbc.pooling=False
     log=[]
     conn=pyodbc.connect(connection_string(args.server,'master',args.driver),autocommit=True,timeout=5)
@@ -81,14 +84,14 @@ def main():
             cursor.execute(f'USE [{target}]')
         finally:
             cursor.close()
-        raw=(ROOT/'db_creation.sql').read_text(encoding='utf-8-sig')
+        raw=(BASELINE/'db_creation.sql').read_text(encoding='utf-8-sig')
         marker='-- 持久化计算列所需会话选项'
         if raw.count(marker)!=1:
             raise RuntimeError('建库脚本起始标记不匹配；拒绝执行原删除逻辑。')
         # Exclude all original USE master/DROP/CREATE DATABASE batches entirely.
         execute(conn,raw[raw.index(marker):],'db_creation.sql (schema only)',log)
         for name in ('seed_data.sql','constraint.sql','role.sql','view.sql'):
-            sql=(ROOT/name).read_text(encoding='utf-8-sig')
+            sql=(BASELINE/name).read_text(encoding='utf-8-sig')
             sql=re.sub(r'\bUSE\s+TeabarDB\s*;',f'USE [{target}];',sql,flags=re.I)
             sql=sql.replace("N'TeabarDB'",f"N'{target}'")
             execute(conn,sql,name,log)
@@ -118,11 +121,11 @@ def main():
             source_changed=before!=after
             log.append(json.dumps({'source':'TeabarDB','before':before,'after':after,'unchanged':not source_changed}))
         conn.close()
-        args.output.parent.mkdir(parents=True,exist_ok=True)
-        args.output.write_text('\n'.join(log)+'\n',encoding='utf-8')
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text('\n'.join(log)+'\n',encoding='utf-8')
     if source_changed:
         raise RuntimeError('源库指纹发生变化，请检查其他并行写入；本工具未写源库。')
-    print(f'创建完成：{target}；证据：{args.output}')
+    print(f'创建完成：{target}；日志：{output}')
     return 0
 
 if __name__=='__main__':
