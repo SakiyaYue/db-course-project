@@ -24,6 +24,8 @@
 !/tests/**/*.py
 !/tests/acceptance/c_browser_check.cjs
 
+!/NEW-TODO/*
+
 # Local dependencies, tools, and generated results
 /.venv/
 /.vscode/
