@@ -1,6 +1,6 @@
--- B additive integration objects. Run ONLY on an independent v1.0 Work/Test/Verify database.
-IF DB_NAME() NOT IN (N'TeabarDB_Phase2_Test',N'TeabarDB_Phase2_Work',N'TeabarDB_Phase2_Verify')
-    THROW 52822,N'Refusing to install Web extensions outside Work/Test/Verify.',1;
+-- Additive integration objects for the independent v1.0 environment and Phase 3 B test copy.
+IF DB_NAME() NOT IN (N'TeabarDB_Phase2_Test',N'TeabarDB_Phase2_Work',N'TeabarDB_Phase2_Verify',N'TeabarDB_Phase3_B_Test')
+    THROW 52822,N'Refusing to install Web extensions outside an approved project database.',1;
 IF NOT EXISTS(SELECT 1 FROM sys.extended_properties WHERE class=0 AND name=N'TeabarDB.SchemaVersion' AND CONVERT(NVARCHAR(20),value)=N'1.0')
     THROW 52822,N'Install v1.0 migration first.',1;
 -- Compatibility correction for the frozen v1.0 BIN2 character class.

@@ -3,6 +3,7 @@
 管理员运行：python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Test
 干净演示库：python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Work
 全新安装验收：python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Verify
+第三阶段 B 验收基线：python database/admin/prepare_test_database.py --database TeabarDB_Phase3_B_Test
 包含演示账号和 Web 扩展初始化；已有测试库应直接运行 pytest，不重复建库。
 """
 from __future__ import annotations
@@ -18,7 +19,9 @@ import pyodbc
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "database/baseline"
 TARGET = "TeabarDB_Phase2_Test"
-ALLOWED_TARGETS = ("TeabarDB_Phase2_Test", "TeabarDB_Phase2_Work", "TeabarDB_Phase2_Verify")
+ALLOWED_TARGETS = (
+    "TeabarDB_Phase2_Test", "TeabarDB_Phase2_Work", "TeabarDB_Phase2_Verify", "TeabarDB_Phase3_B_Test",
+)
 GO = re.compile(r"^\s*GO\s*(?:--.*)?$", re.MULTILINE | re.IGNORECASE)
 
 def connection_string(server, database, driver):

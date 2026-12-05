@@ -1,6 +1,6 @@
--- Additive read interface; install through init_web_accounts.py in Work/Test/Verify only.
-IF DB_NAME() NOT IN (N'TeabarDB_Phase2_Test', N'TeabarDB_Phase2_Work', N'TeabarDB_Phase2_Verify')
-    THROW 52822, N'Refusing order extensions outside Work/Test/Verify.', 1;
+-- Additive read interface for approved independent project databases.
+IF DB_NAME() NOT IN (N'TeabarDB_Phase2_Test', N'TeabarDB_Phase2_Work', N'TeabarDB_Phase2_Verify', N'TeabarDB_Phase3_B_Test')
+    THROW 52822, N'Refusing order extensions outside an approved project database.', 1;
 IF OBJECT_ID(N'teabar_api.vw_MyOrderItems', N'V') IS NULL
     THROW 52822, N'Install the v1.0 interfaces first.', 1;
 -- Dynamic DDL keeps guards and all changes in the same batch/transaction.
