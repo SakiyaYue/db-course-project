@@ -77,4 +77,6 @@ EXEC teabar_api.usp_CategoryDescendants 'B3TR';
 
 完整执行日志保存在本地 `lab/local-results/Phase3-B-setup.txt`、`Phase3-B-verification.json`、`Phase3-B-sqlcmd.txt` 和 `Phase3-B-concurrency.json`。用干净 A／B 集成库另验实际 `usp_AdvanceOrder`、旧单退款和手工调整，记录 A 的提交号及 P／Q、状态、积分和审计前后值。C 的锁等待、隔离和死锁实验使用相同的 P/Q 夹具，按 [C 待办](../../NEW-TODO/C-待办清单.md) 留存会话证据。
 
+安装 A 的正式迁移和业务过程后，重置夹具并运行 [verify_ab_integration.sql](../../database/phase3/role-b/verify_ab_integration.sql)。它使用正常会员和店长身份调用 A 的支付、完成和退款入口，核对付款快照、扣减顺序、重复完成、库存归零和不足、积分及旧单返库。测试专用触发器在观察到 A 扣库和 B 审计后制造故障，验证整个订单回滚。所有用例回滚到夹具初始状态。使用 B 测试适配列的库会返回 52960，正式联测以真实 A 过程的结果为准。
+
 重做同单并发实验时，先重置夹具。会话一对 `B3TRWAIT` 调用补货过程时用外层 `BEGIN TRANSACTION`，加 P×5 后暂不提交。会话二对同一单重复调用，观察等待。会话一提交后，会话二应收到 52957，核对只增加 5 和一条审计。重置后也可让会话一回滚，此时会话二可成功处理同一待入库单。
