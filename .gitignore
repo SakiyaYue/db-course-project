@@ -25,6 +25,7 @@
 !/tests/acceptance/c_browser_check.cjs
 
 !/NEW-TODO/*
+!/NEW-TODO/A_相关文档/A-ai_log.md
 
 # Local dependencies, tools, and generated results
 /.venv/
