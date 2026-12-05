@@ -1,5 +1,6 @@
 -- Additive read interface for approved independent project databases.
-IF DB_NAME() NOT IN (N'TeabarDB_Phase2_Test', N'TeabarDB_Phase2_Work', N'TeabarDB_Phase2_Verify', N'TeabarDB_Phase3_B_Test')
+IF DB_NAME() NOT IN (N'TeabarDB_Phase2_Test', N'TeabarDB_Phase2_Work', N'TeabarDB_Phase2_Verify',
+                     N'TeabarDB_Phase3_B_Test', N'TeabarDB_Phase3_AB_Test')
     THROW 52822, N'Refusing order extensions outside an approved project database.', 1;
 IF OBJECT_ID(N'teabar_api.vw_MyOrderItems', N'V') IS NULL
     THROW 52822, N'Install the v1.0 interfaces first.', 1;

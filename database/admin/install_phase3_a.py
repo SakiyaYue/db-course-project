@@ -32,6 +32,11 @@ def install(conn, legacy_states=None):
             IF @rc<0 THROW 52900,N'无法取得迁移锁。',1;
         """)
         if cursor.execute("""
+            SELECT COUNT(*) FROM sys.extended_properties
+            WHERE class=0 AND name=N'TeabarDB.Phase3AB.Installed'
+        """).fetchval():
+            raise ValueError("A/B 已联装，请使用 install_phase3_ab.py，避免覆盖共享视图")
+        if cursor.execute("""
             SELECT COUNT(*) FROM sys.extended_properties WHERE class=0 AND name=N'TeabarDB.SchemaVersion'
             AND CONVERT(nvarchar(20),value)=N'1.0'
         """).fetchval() != 1:

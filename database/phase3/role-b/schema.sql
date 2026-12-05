@@ -46,15 +46,35 @@ BEGIN
         employee_id VARCHAR(10) NULL,
         actor_login SYSNAME NOT NULL,
         actor_user SYSNAME NOT NULL,
+        original_login SYSNAME NULL,
         reason NVARCHAR(200) NULL
     );
-    CREATE INDEX IX_StockAudit_Reference ON dbo.StockAudit(operation, reference_id, audit_id);
 END;
+
+-- The A bootstrap already stores the effective user in actor_login.
+-- Legacy B recorded the original server login in actor_login. A did not.
+DECLARE @legacy_b_audit BIT = IIF(COL_LENGTH(N'dbo.StockAudit', N'actor_user') IS NULL, 0, 1);
+IF COL_LENGTH(N'dbo.StockAudit', N'actor_user') IS NULL
+BEGIN
+    ALTER TABLE dbo.StockAudit ADD actor_user SYSNAME NULL;
+    EXEC(N'UPDATE dbo.StockAudit SET actor_user = actor_login;
+           ALTER TABLE dbo.StockAudit ALTER COLUMN actor_user SYSNAME NOT NULL;');
+END;
+IF COL_LENGTH(N'dbo.StockAudit', N'original_login') IS NULL
+BEGIN
+    ALTER TABLE dbo.StockAudit ADD original_login SYSNAME NULL;
+    IF @legacy_b_audit = 1
+        EXEC(N'UPDATE dbo.StockAudit SET original_login = actor_login;');
+END;
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE object_id = OBJECT_ID(N'dbo.StockAudit') AND name = N'IX_StockAudit_Reference')
+    CREATE INDEX IX_StockAudit_Reference ON dbo.StockAudit(operation, reference_id, audit_id);
 
 -- Only the internal, ownership-chained procedures can supply audit metadata.
 IF OBJECT_ID(N'dbo.StockAuditContext', N'U') IS NULL
     CREATE TABLE dbo.StockAuditContext (
         session_id INT NOT NULL,
+        transaction_id BIGINT NOT NULL,
         context_id BIGINT IDENTITY(1,1) NOT NULL,
         operation NVARCHAR(20) NOT NULL,
         reference_id VARCHAR(10) NULL,
@@ -62,6 +82,8 @@ IF OBJECT_ID(N'dbo.StockAuditContext', N'U') IS NULL
         reason NVARCHAR(200) NULL,
         CONSTRAINT PK_StockAuditContext PRIMARY KEY (session_id, context_id)
     );
+IF COL_LENGTH(N'dbo.StockAuditContext', N'transaction_id') IS NULL
+    ALTER TABLE dbo.StockAuditContext ADD transaction_id BIGINT NULL;
 
 IF OBJECT_ID(N'dbo.ProductCategory', N'U') IS NULL
 BEGIN
@@ -88,6 +110,13 @@ IF TYPE_ID(N'teabar_api.RestockLines') IS NULL
         ingredient_id VARCHAR(128) NOT NULL,
         quantity DECIMAL(19,6) NOT NULL
     );');
+
+IF COL_LENGTH(N'dbo.OrderItem', N'paid_amount') IS NULL
+    EXEC(N'CREATE OR ALTER VIEW teabar_api.vw_OrderLineSettlement AS
+           SELECT item_id, order_id, product_id, quantity, sub_amount AS paid_amount FROM dbo.OrderItem;');
+ELSE
+    EXEC(N'CREATE OR ALTER VIEW teabar_api.vw_OrderLineSettlement AS
+           SELECT item_id, order_id, product_id, quantity, paid_amount FROM dbo.OrderItem;');
 
 GRANT SELECT ON dbo.RestockOrder TO teabar_manager;
 GRANT SELECT ON dbo.RestockItem TO teabar_manager;

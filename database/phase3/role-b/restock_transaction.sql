@@ -22,6 +22,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT OFF;
+    SET IMPLICIT_TRANSACTIONS OFF;
     IF USER_NAME() <> N'dbo' AND COALESCE(IS_ROLEMEMBER(N'teabar_manager'), 0) <> 1
         THROW 52100, N'仅店长可以确认补货入库。', 1;
     IF @restock_id IS NULL OR DATALENGTH(@restock_id) NOT BETWEEN 1 AND 10
@@ -35,16 +36,19 @@ BEGIN
     )
         THROW 52955, N'补货须有合法原料编号和大于零、最多两位小数的数量。', 1;
 
-    DECLARE @requested TABLE (ingredient_id VARCHAR(10) PRIMARY KEY, quantity DECIMAL(38,6) NOT NULL);
-    INSERT @requested(ingredient_id, quantity)
-    SELECT ingredient_id, SUM(quantity) FROM @lines GROUP BY ingredient_id;
+    DECLARE @requested TABLE (
+        ingredient_id VARCHAR(10) PRIMARY KEY, quantity DECIMAL(38,6) NOT NULL, has_fraction BIT NOT NULL
+    );
+    INSERT @requested(ingredient_id, quantity, has_fraction)
+    SELECT ingredient_id, SUM(quantity), MAX(CASE WHEN quantity <> FLOOR(quantity) THEN 1 ELSE 0 END)
+    FROM @lines GROUP BY ingredient_id;
     IF EXISTS (SELECT 1 FROM @requested WHERE quantity > 99999999.99)
         THROW 52956, N'补货总量超出库存精度。', 1;
 
     DECLARE @own_transaction BIT = IIF(@@TRANCOUNT = 0, 1, 0);
     DECLARE @saved BIT = 0, @context_id BIGINT, @status NVARCHAR(12);
     DECLARE @id VARCHAR(10), @last_id VARCHAR(10), @quantity DECIMAL(10,2);
-    DECLARE @unit NVARCHAR(10), @stock DECIMAL(10,2), @received_at DATETIME2(0);
+    DECLARE @unit NVARCHAR(10), @stock DECIMAL(10,2), @received_at DATETIME2(0), @has_fraction BIT;
     BEGIN TRY
         IF @own_transaction = 1
             BEGIN TRANSACTION;
@@ -68,13 +72,13 @@ BEGIN
         SELECT @id = MIN(ingredient_id) FROM @requested;
         WHILE @id IS NOT NULL
         BEGIN
-            SELECT @quantity = quantity FROM @requested WHERE ingredient_id = @id;
+            SELECT @quantity = quantity, @has_fraction = has_fraction FROM @requested WHERE ingredient_id = @id;
             SET @unit = NULL;
             SELECT @unit = unit, @stock = stock FROM dbo.Ingredient WITH (UPDLOCK, HOLDLOCK)
             WHERE ingredient_id = @id;
             IF @unit IS NULL
                 THROW 52955, N'补货明细包含不存在的原料。', 1;
-            IF @unit = N'个' AND @quantity <> FLOOR(@quantity)
+            IF @unit = N'个' AND @has_fraction = 1
                 THROW 52955, N'计件原料的补货量必须是整数。', 1;
             IF @stock + @quantity > 99999999.99
                 THROW 52956, N'入库后的库存超出可保存范围。', 1;

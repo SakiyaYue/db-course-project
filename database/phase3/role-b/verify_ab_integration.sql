@@ -1,10 +1,11 @@
 -- Use fixture_reset.sql and fixture_setup.sql first on a disposable, fully integrated test database.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
-IF DB_NAME() <> N'TeabarDB_Phase3_B_Test' OR @@TRANCOUNT <> 0
+IF DB_NAME() <> N'TeabarDB_Phase3_AB_Test' OR @@TRANCOUNT <> 0
     THROW 52960, N'A/B 正式联测要求专用测试库和无外层事务的连接。', 1;
 IF EXISTS (SELECT 1 FROM sys.extended_properties WHERE name = N'TeabarDB.Phase3B.TestStockState')
-   OR COL_LENGTH(N'dbo.SalesOrder', N'stock_state') IS NULL
+   OR NOT EXISTS (SELECT 1 FROM sys.extended_properties
+                  WHERE class = 0 AND name = N'TeabarDB.Phase3AB.Installed')
     THROW 52960, N'A/B 正式联测要求 A 的正式迁移，不能使用 B 的测试适配列。', 1;
 IF (SELECT COUNT(*) FROM dbo.Ingredient WHERE (ingredient_id = 'B3TP' AND stock = 10)
        OR (ingredient_id = 'B3TQ' AND stock = 8)) <> 2
@@ -93,7 +94,7 @@ BEGIN TRY
                       AND ingredient_id = 'B3TP' AND stock_delta = 1 AND actor_user = N'web_manager')
         THROW 52961, N'A 的正式退款返库或 B 的审计不符合约定。', 1;
     ROLLBACK TRANSACTION;
-    SELECT 'ab.uncaptured-and-legacy-refunds' AS test_case, 'PASS' AS outcome;
+    SELECT 'ab.undebited-and-legacy-refunds' AS test_case, 'PASS' AS outcome;
 
     -- A test trigger fails only after it has observed A's actual stock and audit writes.
     BEGIN TRANSACTION;
@@ -114,8 +115,8 @@ BEGIN TRY
     BEGIN CATCH
         IF ERROR_NUMBER() <> 52962 THROW;
     END CATCH;
-    REVERT;
     IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+    REVERT;
     IF (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 10
        OR (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TQ') <> 8
        OR (SELECT points FROM dbo.Member WHERE member_id = 'M001') <> @points
@@ -127,7 +128,7 @@ BEGIN TRY
     SELECT 'ab.failure-after-deduction' AS test_case, 'PASS' AS outcome;
 END TRY
 BEGIN CATCH
-    IF USER_NAME() IN (N'web_manager', N'web_member_a') REVERT;
     IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+    IF USER_NAME() IN (N'web_manager', N'web_member_a') REVERT;
     THROW;
 END CATCH;

@@ -1,17 +1,24 @@
--- Run after fixture_setup.sql, on TeabarDB_Phase3_B_Test only.
-IF DB_NAME() <> N'TeabarDB_Phase3_B_Test'
-    THROW 52960, N'只能在专用 B 测试库执行验收。', 1;
+-- Run after fixture_setup.sql, on the B or A/B test database.
+IF DB_NAME() NOT IN (N'TeabarDB_Phase3_B_Test', N'TeabarDB_Phase3_AB_Test')
+    THROW 52960, N'只能在 B 或 A/B 专用测试库执行验收。', 1;
 GO
 SET NOCOUNT ON;
 BEGIN TRANSACTION;
 IF (SELECT COUNT(*) FROM dbo.StockAudit
     WHERE ingredient_id IN ('B3TP', 'B3TQ') AND operation = N'原料初始化'
-      AND stock_before = 0 AND actor_login = ORIGINAL_LOGIN()) <> 2
+      AND stock_before = 0 AND original_login = ORIGINAL_LOGIN() AND actor_user = USER_NAME()) <> 2
     THROW 52961, N'新增原料没有逐行审计。', 1;
 
 UPDATE dbo.Ingredient SET stock = stock + 1 WHERE ingredient_id = 'B3TP';
 UPDATE dbo.Ingredient SET stock = stock - 2 WHERE ingredient_id IN ('B3TP', 'B3TQ');
 UPDATE dbo.Ingredient SET ingredient_name = N'只改名称' WHERE ingredient_id = 'B3TP';
+INSERT dbo.Ingredient(ingredient_id, ingredient_name, unit, stock)
+VALUES ('B3TA', N'单行审计临时原料', N'个', 3);
+DELETE dbo.Ingredient WHERE ingredient_id = 'B3TA';
+IF (SELECT COUNT(*) FROM dbo.StockAudit WHERE ingredient_id = 'B3TA' AND
+      ((operation = N'原料初始化' AND stock_before = 0 AND stock_after = 3)
+       OR (operation = N'原料移除' AND stock_before = 3 AND stock_after = 0))) <> 2
+    THROW 52961, N'单行新增或删除原料的审计不一致。', 1;
 
 IF (SELECT COUNT(*) FROM dbo.StockAudit
     WHERE ingredient_id IN ('B3TP', 'B3TQ') AND operation = N'库存变更') <> 3
@@ -39,8 +46,9 @@ BEGIN CATCH
     IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
     THROW;
 END CATCH;
+DECLARE @operation NVARCHAR(20) = IIF(DB_NAME() = N'TeabarDB_Phase3_AB_Test', N'补库', N'库存变更');
 IF NOT EXISTS (SELECT 1 FROM dbo.StockAudit WHERE ingredient_id = 'B3TP' AND stock_before = 10
-               AND stock_after = 11 AND operation = N'库存变更' AND actor_user = N'web_manager'
+               AND stock_after = 11 AND operation = @operation AND actor_user = N'web_manager'
                AND employee_id IS NULL)
     THROW 52961, N'现有手工库存入口没有生成可识别角色的默认审计。', 1;
 ROLLBACK TRANSACTION;

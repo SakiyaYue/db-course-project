@@ -4,6 +4,7 @@
 干净演示库：python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Work
 全新安装验收：python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Verify
 第三阶段 B 验收基线：python database/admin/prepare_test_database.py --database TeabarDB_Phase3_B_Test
+第三阶段 A/B 联测库：python database/admin/prepare_test_database.py --database TeabarDB_Phase3_AB_Test
 包含演示账号和 Web 扩展初始化；已有测试库应直接运行 pytest，不重复建库。
 """
 from __future__ import annotations
@@ -19,8 +20,10 @@ import pyodbc
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "database/baseline"
 TARGET = "TeabarDB_Phase2_Test"
+AB_TEST_TARGET = "TeabarDB_Phase3_AB_Test"
 ALLOWED_TARGETS = (
     "TeabarDB_Phase2_Test", "TeabarDB_Phase2_Work", "TeabarDB_Phase2_Verify", "TeabarDB_Phase3_B_Test",
+    AB_TEST_TARGET,
 )
 GO = re.compile(r"^\s*GO\s*(?:--.*)?$", re.MULTILINE | re.IGNORECASE)
 
@@ -117,8 +120,12 @@ def main():
         if code:
             raise RuntimeError(f'Web账号初始化失败：{code}')
         log.append(json.dumps({'script':'init_web_accounts.py','output':captured.getvalue()},ensure_ascii=False))
-        from install_phase3_a import install
-        log.extend(install(conn))
+        if target != "TeabarDB_Phase3_B_Test":
+            from install_phase3_a import install as install_a
+            log.extend(install_a(conn))
+        if target == AB_TEST_TARGET:
+            from install_phase3_ab import install as install_ab
+            log.extend(install_ab(conn))
         log.append(json.dumps({'result':'TEST_DATABASE_CREATED','database':target}))
     finally:
         if before:

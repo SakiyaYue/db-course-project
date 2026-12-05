@@ -1,5 +1,5 @@
-IF DB_NAME() <> N'TeabarDB_Phase3_B_Test'
-    THROW 52960, N'只能在专用 B 测试库执行验收。', 1;
+IF DB_NAME() NOT IN (N'TeabarDB_Phase3_B_Test', N'TeabarDB_Phase3_AB_Test')
+    THROW 52960, N'只能在 B 或 A/B 专用测试库执行验收。', 1;
 GO
 SET NOCOUNT ON;
 DECLARE @result TABLE (

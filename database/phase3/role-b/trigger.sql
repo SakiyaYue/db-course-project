@@ -26,8 +26,8 @@ BEGIN
     )
         THROW 52951, N'操作员工必须存在且在职。', 1;
 
-    INSERT dbo.StockAuditContext(session_id, operation, reference_id, employee_id, reason)
-    VALUES (@@SPID, @operation, @reference_id, @employee_id, @reason);
+    INSERT dbo.StockAuditContext(session_id, transaction_id, operation, reference_id, employee_id, reason)
+    VALUES (@@SPID, CURRENT_TRANSACTION_ID(), @operation, @reference_id, @employee_id, @reason);
     SET @context_id = CONVERT(BIGINT, SCOPE_IDENTITY());
 END;
 GO
@@ -35,7 +35,8 @@ CREATE OR ALTER PROCEDURE teabar_api.usp_EndStockAudit @context_id BIGINT
 AS
 BEGIN
     SET NOCOUNT ON;
-    DELETE dbo.StockAuditContext WHERE session_id = @@SPID AND context_id = @context_id;
+    DELETE dbo.StockAuditContext
+    WHERE session_id = @@SPID AND transaction_id = CURRENT_TRANSACTION_ID() AND context_id = @context_id;
     IF @@ROWCOUNT <> 1
         THROW 52951, N'当前会话的库存审计上下文不存在。', 1;
 END;
@@ -50,16 +51,27 @@ BEGIN
     SELECT TOP (1) @operation = operation, @reference_id = reference_id,
                    @employee_id = employee_id, @reason = reason
     FROM dbo.StockAuditContext
-    WHERE session_id = @@SPID
+    WHERE session_id = @@SPID AND transaction_id = CURRENT_TRANSACTION_ID()
     ORDER BY context_id DESC;
 
+    -- A already scopes these keys around its stock UPDATE and restores them on exit.
+    IF @operation IS NULL AND EXISTS (SELECT 1 FROM inserted) AND EXISTS (SELECT 1 FROM deleted)
+    BEGIN
+        DECLARE @a_operation NVARCHAR(32) = TRY_CONVERT(NVARCHAR(32), SESSION_CONTEXT(N'stock_operation'));
+        IF @a_operation IN (N'订单完成', N'订单退款', N'补库', N'盘点', N'调整')
+            SELECT @operation = CASE WHEN @a_operation = N'订单完成' THEN N'订单扣减' ELSE @a_operation END,
+                   @reference_id = TRY_CONVERT(VARCHAR(10), SESSION_CONTEXT(N'stock_reference')),
+                   @employee_id = TRY_CONVERT(VARCHAR(10), SESSION_CONTEXT(N'stock_employee')),
+                   @reason = TRY_CONVERT(NVARCHAR(200), SESSION_CONTEXT(N'stock_reason'));
+    END;
+
     INSERT dbo.StockAudit(ingredient_id, stock_before, stock_after, changed_at, operation,
-                          reference_id, employee_id, actor_login, actor_user, reason)
+                          reference_id, employee_id, actor_login, actor_user, original_login, reason)
     SELECT COALESCE(i.ingredient_id, d.ingredient_id), COALESCE(d.stock, 0), COALESCE(i.stock, 0),
            SYSDATETIME(), CASE WHEN d.ingredient_id IS NULL THEN N'原料初始化'
                                WHEN i.ingredient_id IS NULL THEN N'原料移除'
                                ELSE COALESCE(@operation, N'库存变更') END,
-           @reference_id, @employee_id, ORIGINAL_LOGIN(), USER_NAME(), @reason
+           @reference_id, @employee_id, USER_NAME(), USER_NAME(), ORIGINAL_LOGIN(), @reason
     FROM inserted AS i
     FULL JOIN deleted AS d ON d.ingredient_id = i.ingredient_id
     WHERE d.ingredient_id IS NULL OR i.ingredient_id IS NULL OR i.stock <> d.stock;
@@ -87,8 +99,8 @@ BEGIN
         SELECT 1
         FROM inserted AS i
         OUTER APPLY (
-            SELECT COUNT_BIG(*) AS line_count, SUM(d.sub_amount) AS amount
-            FROM dbo.OrderItem AS d WHERE d.order_id = i.order_id
+            SELECT COUNT_BIG(*) AS line_count, SUM(d.paid_amount) AS amount
+            FROM teabar_api.vw_OrderLineSettlement AS d WHERE d.order_id = i.order_id
         ) AS totals
         WHERE i.status = N'已完成'
           AND (i.stock_state IS NULL OR i.stock_state <> N'已扣减' OR totals.line_count = 0

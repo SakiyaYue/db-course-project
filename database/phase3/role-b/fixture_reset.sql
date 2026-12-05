@@ -1,6 +1,6 @@
 -- Reset only B's reserved B3T identifiers in the independent test database.
-IF DB_NAME() <> N'TeabarDB_Phase3_B_Test'
-    THROW 52960, N'B 的测试数据只能重置于 TeabarDB_Phase3_B_Test。', 1;
+IF DB_NAME() NOT IN (N'TeabarDB_Phase3_B_Test', N'TeabarDB_Phase3_AB_Test')
+    THROW 52960, N'只能在 B 或 A/B 专用测试库重置夹具。', 1;
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 

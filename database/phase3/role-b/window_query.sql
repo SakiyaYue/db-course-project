@@ -17,9 +17,9 @@ BEGIN
     -- 1. Rank by realized revenue, using the product id only as a presentation tie-breaker.
     ;WITH totals AS (
         SELECT d.product_id, p.product_name, SUM(CONVERT(BIGINT, d.quantity)) AS cups_sold,
-               SUM(d.sub_amount) AS sales_amount
+               SUM(d.paid_amount) AS sales_amount
         FROM dbo.SalesOrder AS o
-        JOIN dbo.OrderItem AS d ON d.order_id = o.order_id
+        JOIN teabar_api.vw_OrderLineSettlement AS d ON d.order_id = o.order_id
         JOIN dbo.Product AS p ON p.product_id = d.product_id
         WHERE o.status = N'已完成' AND o.order_time >= @start_date AND o.order_time <= @end_time
         GROUP BY d.product_id, p.product_name

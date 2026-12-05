@@ -1,6 +1,6 @@
 -- Reusable P/Q and category suite. Run fixture_reset.sql before reloading.
-IF DB_NAME() <> N'TeabarDB_Phase3_B_Test'
-    THROW 52960, N'B 的测试数据只能装载到 TeabarDB_Phase3_B_Test。', 1;
+IF DB_NAME() NOT IN (N'TeabarDB_Phase3_B_Test', N'TeabarDB_Phase3_AB_Test')
+    THROW 52960, N'只能在 B 或 A/B 专用测试库装载夹具。', 1;
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 
@@ -19,7 +19,7 @@ SELECT p.product_id, s.spec_id, 0, N'可用'
 FROM (VALUES ('B3TP'), ('B3TQ')) AS p(product_id)
 CROSS JOIN (VALUES ('S001'), ('S004'), ('S007')) AS s(spec_id);
 
-INSERT dbo.RestockOrder(restock_id) VALUES ('B3TRST'), ('B3TRFAIL'), ('B3TRBAD'), ('B3TRWAIT');
+INSERT dbo.RestockOrder(restock_id) VALUES ('B3TRST'), ('B3TRFAIL'), ('B3TRBAD'), ('B3TRWAIT'), ('B3TRIMP');
 INSERT dbo.RestockItem(restock_id, ingredient_id, quantity)
 VALUES ('B3TRFAIL', 'B3TP', 1);
 

@@ -1,6 +1,6 @@
--- Run after fixture_setup.sql, on TeabarDB_Phase3_B_Test only.
-IF DB_NAME() <> N'TeabarDB_Phase3_B_Test'
-    THROW 52960, N'只能在专用 B 测试库执行验收。', 1;
+-- Run after fixture_setup.sql, on the B or A/B test database.
+IF DB_NAME() NOT IN (N'TeabarDB_Phase3_B_Test', N'TeabarDB_Phase3_AB_Test')
+    THROW 52960, N'只能在 B 或 A/B 专用测试库执行验收。', 1;
 GO
 SET NOCOUNT ON;
 DECLARE @lines teabar_api.RestockLines;
@@ -24,7 +24,7 @@ IF (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 15
                   WHERE restock_id = 'B3TRADHOC' AND status = N'待入库' AND received_at IS NULL)
    OR NOT EXISTS (SELECT 1 FROM dbo.StockAudit WHERE reference_id = 'B3TRST' AND operation = N'补货入库'
                   AND stock_before = 10 AND stock_after = 15 AND stock_delta = 5
-                  AND actor_login = ORIGINAL_LOGIN() AND actor_user = N'web_manager' AND employee_id IS NULL)
+                  AND original_login = ORIGINAL_LOGIN() AND actor_user = N'web_manager' AND employee_id IS NULL)
    OR EXISTS (SELECT 1 FROM dbo.StockAuditContext WHERE session_id = @@SPID)
     THROW 52961, N'店长补货提交结果不符合预期。', 1;
 SELECT 'restock.commit' AS test_case, 'PASS' AS outcome, 15 AS P;
@@ -48,6 +48,7 @@ DECLARE @lines teabar_api.RestockLines;
 INSERT @lines VALUES ('B3TP', 5), ('B3TQ', 1);
 
 -- Reject the final status update, after the procedure has executed stock and detail writes.
+UPDATE dbo.Ingredient SET stock = 10 WHERE ingredient_id = 'B3TP';
 ALTER TABLE dbo.RestockOrder WITH CHECK ADD CONSTRAINT CK_B3T_InjectRestockFailure
 CHECK (restock_id <> 'B3TRFAIL' OR status <> N'已入库');
 BEGIN TRY
@@ -59,7 +60,7 @@ BEGIN CATCH
 END CATCH;
 ALTER TABLE dbo.RestockOrder DROP CONSTRAINT CK_B3T_InjectRestockFailure;
 
-IF @@TRANCOUNT <> 0 OR (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 15
+IF @@TRANCOUNT <> 0 OR (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 10
    OR (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TQ') <> 8
    OR NOT EXISTS (SELECT 1 FROM dbo.RestockOrder
                   WHERE restock_id = 'B3TRFAIL' AND status = N'待入库' AND received_at IS NULL)
@@ -69,7 +70,7 @@ IF @@TRANCOUNT <> 0 OR (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = '
    OR EXISTS (SELECT 1 FROM dbo.StockAudit WHERE reference_id = 'B3TRFAIL')
    OR EXISTS (SELECT 1 FROM dbo.StockAuditContext WHERE session_id = @@SPID)
     THROW 52961, N'补货中途失败后未完整恢复。', 1;
-SELECT 'restock.failure-after-stock-write' AS test_case, 'PASS' AS outcome, 15 AS P, 8 AS Q;
+SELECT 'restock.failure-after-stock-write' AS test_case, 'PASS' AS outcome, 10 AS P, 8 AS Q;
 GO
 SET NOCOUNT ON;
 DECLARE @lines teabar_api.RestockLines;
@@ -90,10 +91,20 @@ BEGIN
     END CATCH;
     SET @i += 1;
 END;
+DELETE FROM @lines;
+INSERT @lines VALUES ('B3TP', 0.5), ('B3TP', 0.5);
+BEGIN TRY
+    EXEC teabar_api.usp_ReceiveRestock 'B3TRBAD', @lines;
+    THROW 52961, N'两条非整数计件补货量被合并成整数后通过校验。', 1;
+END TRY
+BEGIN CATCH
+    IF ERROR_NUMBER() <> 52955 THROW;
+END CATCH;
 IF EXISTS (SELECT 1 FROM dbo.StockAudit WHERE reference_id = 'B3TRBAD')
    OR EXISTS (SELECT 1 FROM dbo.RestockItem WHERE restock_id = 'B3TRBAD')
+   OR (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 10
     THROW 52961, N'非法补货产生记录。', 1;
-SELECT 'restock.invalid-inputs' AS test_case, 'PASS' AS outcome, @n AS cases_checked;
+SELECT 'restock.invalid-inputs' AS test_case, 'PASS' AS outcome, @n + 1 AS cases_checked;
 GO
 SET NOCOUNT ON;
 DECLARE @lines teabar_api.RestockLines;
@@ -130,10 +141,10 @@ DECLARE @lines teabar_api.RestockLines;
 INSERT @lines VALUES ('B3TP', 5);
 BEGIN TRANSACTION;
 EXEC teabar_api.usp_ReceiveRestock 'B3TRWAIT', @lines;
-IF @@TRANCOUNT <> 1 OR (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 20
+IF @@TRANCOUNT <> 1 OR (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 15
     THROW 52961, N'外层事务内的补货没有按约定执行。', 1;
 ROLLBACK TRANSACTION;
-IF (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 15
+IF (SELECT stock FROM dbo.Ingredient WHERE ingredient_id = 'B3TP') <> 10
    OR EXISTS (SELECT 1 FROM dbo.StockAudit WHERE reference_id = 'B3TRWAIT')
    OR EXISTS (SELECT 1 FROM dbo.RestockItem WHERE restock_id = 'B3TRWAIT')
    OR (SELECT status FROM dbo.RestockOrder WHERE restock_id = 'B3TRWAIT') <> N'待入库'
