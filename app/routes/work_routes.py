@@ -70,7 +70,7 @@ def team():
 def refund(order_id):
     with session_scope(roles=STAFF_ROLES) as (conn, _ctx):
         result = work_service.refund(conn, order_id)
-    flash(f"订单 {result['order_id']} 已退款。", "success")
+    flash(f"订单 {result['order_id']} 已退款 {result['refund_amount']} 元。", "success")
     return redirect(url_for("work.orders"))
 
 

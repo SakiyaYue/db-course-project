@@ -78,7 +78,7 @@ def test_customer_cannot_advance_order(client, login, sample_order):
 def test_clerk_cannot_access_admin(client, login):
     login("clerk1")
     assert client.get("/api/admin/stats").status_code == 403
-    assert client.get("/api/admin/stock").status_code == 403
+    assert client.get("/api/admin/stock").status_code == 200
 
 
 def test_member_points_awarded_on_completion(client, login, dbo):
@@ -93,7 +93,7 @@ def test_member_points_awarded_on_completion(client, login, dbo):
         after = dbo.execute(
             "SELECT points FROM dbo.Member WHERE member_id = 'M001'"
         ).fetchone()[0]
-        assert after == before + 6, "P001 单杯 6.00 元，完成应得 6 积分"
+        assert after == before + 5, "会员实付 5.40 元，完成应得 5 积分"
     finally:
         dbo.execute(
             "UPDATE dbo.Member SET points = ? WHERE member_id = 'M001'", before

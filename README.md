@@ -20,7 +20,9 @@ python database/admin/prepare_test_database.py --database TeabarDB_Phase2_Work
 python run.py
 ```
 
-安装脚本创建新的 Work 库，依次安装基础结构和样例、迁移到 v1.0、执行 SQL 回归、初始化 Web 账号和扩展。工具会拒绝覆盖已有库。数据库脚本与已有 v0.1 副本的迁移步骤见[迁移与恢复](doc/数据库/迁移与恢复.md)。
+安装脚本创建新的 Work 库，依次安装基础结构和样例、迁移到 v1.0、执行 SQL 回归、初始化 Web 账号、安装扩展和阶段三 A 对象。工具会拒绝覆盖已有库。数据库脚本与已有 v0.1 副本的迁移步骤见[迁移与恢复](doc/数据库/迁移与恢复.md)。
+
+已有 v1.0 演示库可运行 `python database/admin/install_phase3_a.py --database TeabarDB_Phase2_Work`。历史订单核对和验收命令见 [A 的交付记录](NEW-TODO/A_相关文档/A-ai_log.md)。
 
 启动后访问 [健康检查](http://127.0.0.1:5000/healthz)、[菜单](http://127.0.0.1:5000/menu) 和[登录页](http://127.0.0.1:5000/login)。演示账号和操作流程见[操作手册](doc/使用/操作手册.md)。
 

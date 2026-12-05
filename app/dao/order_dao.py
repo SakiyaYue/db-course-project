@@ -92,7 +92,7 @@ def list_my_items(conn: pyodbc.Connection, order_id: str) -> list[dict]:
     try:
         cursor.execute(
             "SELECT item_id, order_id, product_id, product_name_snapshot, quantity, "
-            "base_price_snapshot, unit_price, sub_amount "
+            "base_price_snapshot, unit_price, sub_amount, original_amount, discount_rate, product_discount, reduction_share "
             "FROM teabar_api.vw_MyOrderItems WHERE order_id = ? ORDER BY item_id",
             order_id,
         )
@@ -151,7 +151,7 @@ def refund_order(conn: pyodbc.Connection, order_id: str) -> dict:
         cursor.close()
     if not rows:
         raise pyodbc.Error("no_result", "(52106) 退款未返回结果。")
-    return {"order_id": rows[0]["order_id"], "status": rows[0]["status"]}
+    return {"order_id": rows[0]["order_id"], "status": rows[0]["status"], "refund_amount": _money(rows[0]["refund_amount"])}
 
 
 def get_my_member(conn: pyodbc.Connection) -> dict | None:

@@ -42,7 +42,7 @@ def list_work_items(conn: pyodbc.Connection, order_id: str) -> list[dict]:
     try:
         cursor.execute(
             "SELECT item_id, order_id, product_id, product_name_snapshot, quantity, "
-            "base_price_snapshot, unit_price, sub_amount "
+            "base_price_snapshot, unit_price, sub_amount, original_amount, discount_rate, product_discount, reduction_share "
             "FROM teabar_api.vw_WorkOrderItems WHERE order_id = ? ORDER BY item_id",
             order_id,
         )

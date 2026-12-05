@@ -2,6 +2,16 @@
 {% block title %}统计 · Teabar{% endblock %}
 {% block content %}
 <h1>营业统计</h1>
+<form method="get" class="form-row">
+  <label>下单起日 <input type="date" name="start_date" value="{{ start_date }}" required></label>
+  <label>下单止日 <input type="date" name="end_date" value="{{ end_date }}" required></label>
+  <button>查询</button>
+</form>
+<section class="card">
+  <h2>门店总览</h2>
+  <p>{{ overview.order_count }} 单 · {{ overview.total_quantity }} 杯 · 客单价 ￥{{ overview.average_order_amount }}</p>
+  <p>原价 ￥{{ overview.total_original_amount }} · 优惠 ￥{{ overview.total_discount }} · 实收 ￥{{ overview.total_sales }}</p>
+</section>
 <section class="card">
   <h2>按日销售（仅已完成订单）</h2>
   <table class="table">
@@ -18,12 +28,12 @@
 <section class="card">
   <h2>按商品销售</h2>
   <table class="table">
-    <thead><tr><th>商品</th><th>名称</th><th>杯数</th><th>销售额</th></tr></thead>
+    <thead><tr><th>商品</th><th>名称</th><th>订单数</th><th>杯数</th><th>销售额</th></tr></thead>
     <tbody>
       {% for row in products %}
-        <tr><td>{{ row.product_id }}</td><td>{{ row.product_name }}</td><td>{{ row.cups_sold }}</td><td>￥{{ row.sales_amount }}</td></tr>
+        <tr><td>{{ row.product_id }}</td><td>{{ row.product_name }}</td><td>{{ row.order_count }}</td><td>{{ row.cups_sold }}</td><td>￥{{ row.sales_amount }}</td></tr>
       {% else %}
-        <tr><td colspan="4" class="muted">暂无数据。</td></tr>
+        <tr><td colspan="5" class="muted">暂无数据。</td></tr>
       {% endfor %}
     </tbody>
   </table>

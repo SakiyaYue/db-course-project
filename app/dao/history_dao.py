@@ -10,7 +10,7 @@ def _read(conn, sql, *parameters):
     for row in rows:
         for key, value in row.items():
             if isinstance(value, Decimal):
-                row[key] = format(value, ".2f")
+                row[key] = str(value) if key == "discount_rate" else format(value, ".2f")
             elif isinstance(value, datetime):
                 row[key] = value.isoformat(timespec="seconds")
     return rows
@@ -43,7 +43,8 @@ def get_order(conn, order_id):
         return None
     order = rows[0]
     order["items"] = _read(conn, "SELECT item_id, order_id, product_id, product_name_snapshot, quantity, "
-                           "base_price_snapshot, unit_price, sub_amount FROM dbo.OrderItem "
+                           "base_price_snapshot, unit_price, paid_amount AS sub_amount, sub_amount AS original_amount, "
+                           "discount_rate, product_discount, reduction_share FROM dbo.OrderItem "
                            "WHERE order_id = ? ORDER BY item_id", order_id)
     order["specs"] = _read(conn, "SELECT s.item_id, s.spec_type, s.spec_id, s.spec_name_snapshot, s.price_delta_snapshot "
                            "FROM dbo.ItemSpec AS s JOIN dbo.OrderItem AS i ON i.item_id=s.item_id "

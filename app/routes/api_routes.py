@@ -148,7 +148,7 @@ def work_refund(order_id):
 @login_required
 def admin_stats():
     with session_scope(roles=MANAGER_ROLES) as (conn, _ctx):
-        return jsonify(admin_service.stats(conn))
+        return jsonify(admin_service.stats(conn, request.args.get("start_date"), request.args.get("end_date")))
 
 
 @bp.get("/admin/orders")
@@ -170,21 +170,21 @@ def admin_order_detail(order_id):
 @bp.get("/admin/stock")
 @login_required
 def admin_stock():
-    with session_scope(roles=MANAGER_ROLES) as (conn, _ctx):
-        return jsonify({"ingredients": admin_service.ingredients(conn)})
+    with session_scope(roles=("clerk", "manager")) as (conn, _ctx):
+        return jsonify({"ingredients": admin_service.ingredients(conn, request.args.get("target_stock"), request.args.get("safety_stock", "0"))})
 
 
 @bp.post("/admin/stock")
 @login_required
 def admin_adjust_stock():
     body = _body()
-    with session_scope(roles=MANAGER_ROLES) as (conn, _ctx):
+    with session_scope(roles=("clerk", "manager")) as (conn, _ctx):
         return jsonify(
             admin_service.adjust_stock(
                 conn,
                 str(body.get("ingredient_id") or "").strip(),
                 str(body.get("operation") or "").strip(),
-                body.get("amount"),
+                body.get("amount"), body.get("employee_id"), body.get("reason"),
             )
         )
 

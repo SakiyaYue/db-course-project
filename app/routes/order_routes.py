@@ -84,5 +84,5 @@ def refund(order_id: str):
             return render_template("error.html", code=exc.code, message=exc.message, status=exc.status), exc.status
     if _wants_json():
         return jsonify(result)
-    flash(f"订单 {result['order_id']} 已退款。", "success")
+    flash(f"订单 {result['order_id']} 已退款 {result['refund_amount']} 元。", "success")
     return redirect(url_for("orders.my_orders"))

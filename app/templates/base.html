@@ -18,13 +18,13 @@
         {% if auth.app_role == 'member' %}<a href="{{ url_for('management_pages.profile') }}">会员资料</a>{% endif %}
       {% elif auth.app_role in ('clerk', 'manager') %}
         <a href="{{ url_for('work.orders') }}">工作台</a>
+        <a href="{{ url_for('admin.stock') }}">库存</a>
         <a href="{{ url_for('work.team') }}">值班团队</a>
       {% endif %}
       {% if auth.app_role == 'manager' %}
         <a href="{{ url_for('management_pages.center') }}">维护中心</a>
         <a href="{{ url_for('management_pages.history') }}">历史订单</a>
         <a href="{{ url_for('admin.stats') }}">统计</a>
-        <a href="{{ url_for('admin.stock') }}">库存</a>
         <a href="{{ url_for('admin.members') }}">会员</a>
         <a href="{{ url_for('admin.employees') }}">员工</a>
       {% endif %}

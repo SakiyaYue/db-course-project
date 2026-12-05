@@ -84,7 +84,7 @@ def main():
                 nonlocal last_audit
                 stem = f'{case}-{role}-{feature}-{outcome}'
                 page.screenshot(path=str(OUT/'screenshots'/f'{stem}.png'),full_page=True)
-                record = {'id':case,'role':role,'feature':feature,'input':inputs,'precondition':'Test v1.0 + B/C interfaces; synthetic demo accounts',
+                record = {'id':case,'role':role,'feature':feature,'input':inputs,'precondition':'Test phase 3 A; synthetic demo accounts',
                           'expected':expected,'actual':'PASS: assertions verified','database_before':before,'database_after':after,
                           'database_assertion':expected,
                           'request_ids':[r['request_id'] for r in audit.events[last_audit:] if r['operation'] != 'static'],
@@ -139,12 +139,12 @@ def main():
             addon_count = query(conn,'SELECT COUNT(*) AS n FROM dbo.ItemAddOn a JOIN dbo.OrderItem i ON i.item_id=a.item_id WHERE i.order_id=?',oid)[0]['n']
             assert len(items)==2 and addon_count>=1 and consumption
             delta = {r['ingredient_id']:r['amount'] for r in consumption}
-            assert all(stocks()[k] == v-delta.get(k,0) for k,v in stock0.items())
+            assert all(stocks()[k] == v for k,v in stock0.items())
             stored = {'order_id':oid,'items':items,'consumption':consumption,'stock_before':stock0,'stock_after':stocks(),'points_before':point0}
             stored['specs'] = query(conn,'SELECT s.item_id,s.spec_type,s.spec_id,s.spec_name_snapshot,s.price_delta_snapshot FROM dbo.ItemSpec s JOIN dbo.OrderItem i ON i.item_id=s.item_id WHERE i.order_id=?',oid)
             stored['addons'] = query(conn,'SELECT a.item_id,a.addon_id,a.addon_name_snapshot,a.price_snapshot FROM dbo.ItemAddOn a JOIN dbo.OrderItem i ON i.item_id=a.item_id WHERE i.order_id=?',oid)
             assert len(stored['specs']) == 6 and stored['addons']
-            record('N02','member','multiorder-snapshots','pass',{'items':2,'quantities':[1,2],'addon':True},'Two lines + addon + snapshots committed; stock delta equals saved consumption',stock0,stocks())
+            record('N02','member','multiorder-snapshots','pass',{'items':2,'quantities':[1,2],'addon':True},'Two lines and demand snapshots committed; payment preserved inventory',stock0,stocks())
             login('clerk1')
             page.goto(base+'/work/orders/'+oid)
             record('N03','clerk','work-detail','pass',{'order_id':oid},'Staff sees work order, specs, addon and consumption')
@@ -157,6 +157,7 @@ def main():
                 record(f'N{idx:02}','clerk','advance-'+str(idx),'pass',{'order_id':oid,'next_status':status},'Database status matches action')
             total = query(conn,'SELECT total_amount FROM dbo.SalesOrder WHERE order_id=?',oid)[0]['total_amount']
             assert points()==point0+int(total)
+            assert all(stocks()[k] == v-delta.get(k,0) for k,v in stock0.items())
             stored['points_after_complete']=points()
             unchanged=state()
             assert submit('/work/orders/'+oid+'/advance',{'next_status':'已完成'})==409
@@ -194,10 +195,13 @@ def main():
             record('F06','anonymous','protected-page','rejected',{},'Redirect to login')
 
             login('clerk1')
+            assert page.goto(base+'/admin/stock').status==200
             unchanged=state()
-            assert submit('/admin/stock',{'ingredient_id':'I001','operation':'补库','amount':'1'})==403
+            baseline = stocks()['I001']
+            reason = '浏览器盘点'
+            assert submit('/admin/stock',{'ingredient_id':'I001','operation':'盘点','amount':str(baseline),'employee_id':'E002','reason':reason})==200
             assert state()==unchanged
-            record('F07','clerk','stock-write','rejected',{},'403; hidden-button bypass denied',unchanged,state())
+            record('N08','clerk','stock-check','pass',{},'Physical count matches balance',unchanged,state())
             assert submit('/admin/maintenance/products',{'product_id':'P001','product_name':'test','base_price':'1','status':'在售'})==403
             assert state()==unchanged
             record('F08','clerk','price-write','rejected',{},'403; management write denied',unchanged,state())
@@ -214,10 +218,17 @@ def main():
             saved=stocks()
             try:
                 query(conn,"UPDATE dbo.Ingredient SET stock=0 WHERE ingredient_id IN (SELECT ingredient_id FROM dbo.Recipe WHERE product_id='P001')")
-                page.goto(base+'/orders/new'); unchanged=state()
-                assert submit('/orders',{'items_json':json.dumps([valid,dict(valid,quantity=2)]),'payment_succeeded':'true'})==409
+                failed_id = order_ui()
+                login('clerk1')
+                path = '/work/orders/'+failed_id
+                for status in ('制作中','待取餐'):
+                    page.goto(base+path)
+                    assert submit(path+'/advance',{'next_status':status})==200
+                unchanged=state()
+                assert submit(path+'/advance',{'next_status':'已完成'})==409
                 assert state()==unchanged
-                record('F12','customer','stock-rollback','rejected',{'items':2,'forced_stock':0},'409; no partial rows, deduction or points',unchanged,state())
+                record('F12','clerk','stock-rollback','rejected',{'forced_stock':0},'409; completion rolled back',unchanged,state())
+                login('guesta')
             finally:
                 for key,value in saved.items():
                     query(conn,'UPDATE dbo.Ingredient SET stock=? WHERE ingredient_id=?',value,key)

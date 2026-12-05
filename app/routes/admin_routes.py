@@ -17,16 +17,26 @@ MANAGER_ROLES = ("manager",)
 @login_required
 def stats():
     with session_scope(roles=MANAGER_ROLES) as (conn, _ctx):
-        data = admin_service.stats(conn)
-    return render_template("admin_stats.html", daily=data["daily"], products=data["products"])
+        data = admin_service.stats(conn, request.args.get("start_date"), request.args.get("end_date"))
+    return render_template("admin_stats.html", **data)
 
 
 @bp.get("/stock")
 @login_required
 def stock():
-    with session_scope(roles=MANAGER_ROLES) as (conn, _ctx):
-        ingredients = admin_service.ingredients(conn)
+    with session_scope(roles=("clerk", "manager")) as (conn, _ctx):
+        ingredients = admin_service.ingredients(
+            conn, request.args.get("target_stock"), request.args.get("safety_stock", "0")
+        )
     return render_template("admin_stock.html", ingredients=ingredients)
+
+
+@bp.get("/stock/restocks")
+@login_required
+def restock_history():
+    with session_scope(roles=MANAGER_ROLES) as (conn, _ctx):
+        result = admin_service.restock_history(conn, request.args)
+    return render_template("admin_restock_history.html", **result)
 
 
 @bp.post("/stock")
@@ -35,14 +45,20 @@ def adjust_stock():
     ingredient_id = request.form.get("ingredient_id", "").strip()
     operation = request.form.get("operation", "").strip()
     amount = request.form.get("amount", "").strip()
-    with session_scope(roles=MANAGER_ROLES) as (conn, _ctx):
+    with session_scope(roles=("clerk", "manager")) as (conn, _ctx):
         try:
-            admin_service.adjust_stock(conn, ingredient_id, operation, amount)
+            result = admin_service.adjust_stock(conn, ingredient_id, operation, amount,
+                                                request.form.get("employee_id"), request.form.get("reason"))
         except AppError as exc:
             flash(exc.message, "danger")
-            return render_template("admin_stock.html", ingredients=admin_service.ingredients(conn),
-                                   form_values={"ingredient_id": ingredient_id, "operation": operation, "amount": amount}), exc.status
-    flash("库存已更新。", "success")
+            return render_template(
+                "admin_stock.html",
+                ingredients=admin_service.ingredients(
+                    conn, request.args.get("target_stock"), request.args.get("safety_stock", "0")
+                ),
+                form_values=request.form,
+            ), exc.status
+    flash("账实一致。" if result["stock_delta"] == "0.00" else "库存已更新。", "success")
     return redirect(url_for("admin.stock"))
 
 
