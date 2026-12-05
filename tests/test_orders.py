@@ -188,11 +188,19 @@ def test_stock_insufficient_rolls_back(client, login, dbo):
             dbo.execute(
                 "UPDATE dbo.Ingredient SET stock = 0 WHERE ingredient_id = ?", ingredient
             )
+        placed = _post_order(client, _valid_payload())
+        assert placed.status_code == 201
+        order_id = placed.get_json()["order_id"]
+        assert _order_count(dbo) == before + 1
+        login("clerk1")
+        url = f"/api/work/orders/{order_id}/advance"
+        for status in ("制作中", "待取餐"):
+            assert client.post(url, json={"next_status": status}, headers={"X-CSRF-Token": _token(client)}).status_code == 200
         state_before = _order_state(dbo)
-        response = _post_order(client, _valid_payload())
+        response = client.post(url, json={"next_status": "已完成"}, headers={"X-CSRF-Token": _token(client)})
         assert response.status_code == 409
         assert response.get_json()["error"]["code"] == "stock_insufficient"
-        assert _order_count(dbo) == before
+        assert _order_count(dbo) == before + 1
         assert _order_state(dbo) == state_before, "失败不得留下明细、快照、库存或积分变化"
     finally:
         for ingredient, stock in saved.items():
@@ -234,7 +242,7 @@ def test_multiple_items_commit_snapshots_and_refund_exactly(client, login, dbo):
     assert len(detail["specs"]) == 6
     stored = dbo.execute("SELECT COUNT(*) FROM dbo.OrderItemIngredient WHERE item_id IN (SELECT item_id FROM dbo.OrderItem WHERE order_id = ?)", order["order_id"]).fetchone()[0]
     assert stored > 0
-    assert _stock_snapshot(dbo) != stock_before
+    assert _stock_snapshot(dbo) == stock_before
     refund = client.post(f"/api/my/orders/{order['order_id']}/refund", headers={"X-CSRF-Token": _token(client)})
     assert refund.status_code == 200
     assert _stock_snapshot(dbo) == stock_before

@@ -70,7 +70,8 @@ def main():
                 if name=='web_member_a':
                     check_denied(cursor,'member cannot change points','UPDATE dbo.Member SET points=points WHERE 1=0')
                 if name=='web_clerk':
-                    check_denied(cursor,'clerk cannot adjust stock','EXEC teabar_api.usp_AdjustStock ?,?,?',('I001','补库',1))
+                    assert cursor.execute("SELECT HAS_PERMS_BY_NAME('teabar_api.usp_AdjustStock','OBJECT','EXECUTE')").fetchval() == 1
+                    check_denied(cursor,'clerk cannot directly update stock','UPDATE dbo.Ingredient SET stock=stock WHERE 1=0')
                     check_denied(cursor,'clerk cannot read salary','SELECT salary FROM dbo.Employee')
                     check_denied(cursor,'clerk cannot change prices','UPDATE dbo.Product SET base_price=base_price WHERE 1=0')
             finally:

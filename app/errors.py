@@ -12,8 +12,14 @@ import re
 
 # 接口约定（doc/数据库/数据库接口.md）第 2.3 节
 DB_ERROR_MAP: dict[int, tuple[str, str, int]] = {
+    52904: ("invalid_discount", "商品分类折扣配置无效。", 409),
+    52902: ("invalid_adjustment", "请提供经手员工和调整原因。", 400),
+    52903: ("invalid_dates", "起始日期不能晚于结束日期。", 400),
+    52905: ("invalid_order_snapshot", "订单金额或原料快照不完整，无法完成。", 409),
+    52109: ("ingredient_missing", "原料不存在。", 404),
+    52111: ("invalid_amount", "计件原料的数量必须为整数。", 400),
     52102: ("order_out_of_scope", "订单不在当前工作查询范围。", 403),
-    52107: ("consumption_snapshot_missing", "订单缺少原料消耗快照，无法退款。", 409),
+    52107: ("consumption_snapshot_missing", "订单缺少原料消耗快照，无法继续。", 409),
     52108: ("refund_ingredient_missing", "退款涉及的原料记录不完整。", 409),
     52100: ("manager_required", "仅店长可以执行此管理操作。", 403),
     52112: ("product_configuration_incomplete", "上架前须配置基础配方及各类型的可用规格。", 409),
@@ -24,7 +30,7 @@ DB_ERROR_MAP: dict[int, tuple[str, str, int]] = {
     52117: ("remove_required", "是否移除必须明确指定。", 400),
     52118: ("specification_must_be_disabled", "修改原料系数前须停用对应商品规格。", 409),
     52119: ("invalid_time_range", "值班开始时间必须早于结束时间。", 400),
-    52120: ("employee_inactive", "只能为在职员工新增或修改排班。", 409),
+    52120: ("employee_inactive", "经手员工必须存在且在职。", 409),
     52121: ("duty_overlap", "同一员工的值班区间不能重叠。", 409),
     52122: ("product_not_found", "商品不存在，不能维护商品规格。", 409),
     52000: ("purchase_identity", "当前账号的购买身份不符合要求。", 403),
@@ -33,7 +39,7 @@ DB_ERROR_MAP: dict[int, tuple[str, str, int]] = {
     52007: ("spec_invalid", "所选规格不存在或已停用，请重新选择。", 400),
     52008: ("spec_duplicate", "同一类型规格只能选择一项。", 400),
     52009: ("spec_missing", "还有规格类型未选择，请补全。", 400),
-    52016: ("stock_insufficient", "原料库存不足，请调整数量或稍后再试。", 409),
+    52016: ("stock_insufficient", "原料不可用或库存余量不足，请核对库存后重试。", 409),
     52018: ("zero_consumption", "存在没有任何原料消耗的明细，整单已拒绝。", 409),
     52103: ("status_transition", "订单状态流转不合法，请刷新后重试。", 409),
     52105: ("refund_other", "只能退本人的订单。", 403),

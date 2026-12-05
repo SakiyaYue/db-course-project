@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}补库流水 · Teabar{% endblock %}
+{% block content %}
+<h1>补库流水</h1>
+<form method="get" class="card form-grid" data-date-range>
+  <label>开始日期<input name="date_from" type="date" value="{{ filters.get('date_from', '') }}"></label>
+  <label>结束日期（含当天）<input name="date_to" type="date" value="{{ filters.get('date_to', '') }}"></label>
+  <div class="actions"><button class="primary">查询</button><a href="{{ url_for('admin.restock_history') }}">重置</a></div>
+</form>
+{% if rows %}
+<div class="table-scroll">
+<table class="table">
+  <thead><tr><th>补库时间</th><th>原料</th><th>操作</th><th>单位</th><th>补库前</th><th>补库量</th><th>补库后</th><th>经手员工</th><th>操作账号</th><th>原因</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.changed_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      <td>{{ row.ingredient_id }} {{ row.ingredient_name or '' }}</td><td>{{ '调整入库' if row.operation == '调整' else row.operation }}</td><td>{{ row.unit or '—' }}</td>
+      <td>{{ row.stock_before }}</td><td>+{{ row.stock_delta }}</td><td>{{ row.stock_after }}</td>
+      <td>{{ row.employee_id or '未登记' }} {{ row.employee_name or '' }}</td>
+      <td>{{ row.actor_login }}</td><td>{{ row.reason or '未登记' }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">没有符合条件的补库记录。</p>
+{% endif %}
+<nav class="actions" aria-label="流水分页">
+  {% if page > 1 %}<a href="{{ url_for('admin.restock_history', page=page-1, **filters) }}">上一页</a>{% endif %}
+  {% if has_more %}<a href="{{ url_for('admin.restock_history', page=page+1, **filters) }}">下一页</a>{% endif %}
+</nav>
+<p><a href="{{ url_for('admin.stock') }}">返回原料库存</a></p>
+{% endblock %}

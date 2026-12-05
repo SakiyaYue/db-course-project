@@ -1,0 +1,30 @@
+{% set receipt = order['items'] | receipt_pricing %}
+<section class="card">
+  <h2>商品明细与优惠</h2>
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th>商品 / 明细</th><th>折前单价 × 数量</th><th>折扣计算</th>{% if receipt.reduction %}<th>满减分摊</th>{% endif %}<th>实付小计</th></tr></thead>
+      <tbody>
+      {% for line in receipt.lines %}
+        <tr>
+          <td>{{ line.product_name_snapshot }}<br><small>{{ line.item_id }}</small></td>
+          <td>￥{{ line.unit_price }} × {{ line.quantity }} = ￥{{ line.original_amount }}
+            {% if line.options_price %}<br><small>基础价 ￥{{ line.base_price_snapshot }}，规格及加料差价 ￥{{ line.options_price }}</small>{% endif %}</td>
+          <td>{{ line.rate_label }}{% if line.has_discount %}，省 ￥{{ line.product_discount }}<br>折后 ￥{{ line.discounted_amount }}{% endif %}</td>
+          {% if receipt.reduction %}<td>−￥{{ line.reduction_share }}</td>{% endif %}
+          <td>￥{{ line.sub_amount }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if receipt.total_savings %}
+    <p>商品原价 ￥{{ receipt.original }}{% if receipt.savings %} − 商品折扣 ￥{{ receipt.savings }} = 折后 ￥{{ receipt.discounted }}{% endif %}</p>
+    {% if receipt.reduction %}
+    <p>折后合计 ￥{{ receipt.discounted }}，满 35 元减 5 元，本单减 ￥{{ receipt.reduction }}。{% if receipt.lines|length > 1 %}满减按各行折后金额比例分摊到分。{% endif %}</p>
+    {% endif %}
+    <p><strong>实付 ￥{{ order.total_amount }}</strong>（共省 ￥{{ receipt.total_savings }}）</p>
+  {% else %}
+    <p>本单无优惠，实付 ￥{{ order.total_amount }}。</p>
+  {% endif %}
+</section>

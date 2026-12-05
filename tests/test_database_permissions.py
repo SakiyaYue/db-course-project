@@ -6,8 +6,9 @@ import pytest
 
 @pytest.mark.parametrize("principal,statement", [
     ("web_member_a", "UPDATE dbo.Member SET points = points WHERE member_id = 'M001'"),
-    ("web_clerk", "EXEC teabar_api.usp_AdjustStock 'I001', N'补库', 1"),
+    ("web_guest_a", "EXEC teabar_api.usp_AdjustStock 'I001', N'补库', 1"),
     ("web_clerk", "SELECT salary FROM dbo.Employee"),
+    ("web_clerk", "SELECT audit_id FROM teabar_api.vw_RestockHistory"),
     ("web_clerk", "UPDATE dbo.Product SET base_price = base_price WHERE product_id = 'P001'"),
     ("web_manager", "UPDATE dbo.OrderItem SET product_name_snapshot = product_name_snapshot"),
     ("web_manager", "DELETE FROM dbo.SalesOrder WHERE 1 = 0"),
@@ -33,7 +34,7 @@ def test_web_identity_direct_sql_is_denied(dbo, principal, statement):
         cursor.close()
 
 
-def test_clerk_post_stock_write_is_denied(client, login, csrf):
-    login("clerk1")
+def test_guest_post_stock_write_is_denied(client, login, csrf):
+    login("guesta")
     response = client.post("/api/admin/stock", json={"ingredient_id": "I001", "operation": "补库", "amount": "1"}, headers={"X-CSRF-Token": csrf()})
     assert response.status_code == 403

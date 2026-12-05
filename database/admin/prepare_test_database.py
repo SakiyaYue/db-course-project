@@ -114,6 +114,8 @@ def main():
         if code:
             raise RuntimeError(f'Web账号初始化失败：{code}')
         log.append(json.dumps({'script':'init_web_accounts.py','output':captured.getvalue()},ensure_ascii=False))
+        from install_phase3_a import install
+        log.extend(install(conn))
         log.append(json.dumps({'result':'TEST_DATABASE_CREATED','database':target}))
     finally:
         if before:

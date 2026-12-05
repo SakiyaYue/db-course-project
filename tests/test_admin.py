@@ -83,3 +83,35 @@ def test_customer_cannot_access_admin(client, login):
         response = client.get(path)
         assert response.status_code == 403
         assert response.get_json()["error"]["code"] == "forbidden"
+
+
+def test_restock_history_is_manager_only_and_reads_actual_restock(client, login, dbo):
+    from uuid import uuid4
+
+    path = "/admin/stock/restocks"
+    login("clerk1")
+    assert path not in client.get("/admin/stock").get_data(as_text=True)
+    assert client.get(path).status_code == 403
+    originals = dict(dbo.execute("SELECT ingredient_id, stock FROM dbo.Ingredient WHERE ingredient_id IN ('I001','I002')").fetchall())
+    marker = uuid4().hex
+    try:
+        for ingredient, operation, amount, tag in (
+            ("I002", "补库", "1", "到货"), ("I001", "调整", "233", "调整入库"), ("I001", "调整", "-1", "报损")
+        ):
+            response = client.post("/admin/stock", data={"operation": operation, "ingredient_id": ingredient,
+                "amount": amount, "employee_id": "E002", "reason": tag + marker, "csrf_token": _token(client)})
+            assert response.status_code == 302
+        login("manager1")
+        assert path in client.get("/admin/stock").get_data(as_text=True)
+        day = dbo.execute("SELECT CONVERT(date,changed_at) FROM dbo.StockAudit WHERE reason=?", "到货"+marker).fetchval()
+        response = client.get(path, query_string={"date_from": day, "date_to": day})
+        assert response.status_code == 200
+        html = response.get_data(as_text=True)
+        assert 'name="ingredient_id"' not in html
+        assert "到货"+marker in html and "调整入库"+marker in html and "报损"+marker not in html
+        assert "+233.00" in html and "E002" in html and "web_clerk" in html
+        assert marker not in client.get(path+"?date_to=2000-01-01").get_data(as_text=True)
+        assert client.get(path+"?date_from=2026-02-31").status_code == 400
+    finally:
+        for ingredient, original in originals.items():
+            dbo.execute("UPDATE dbo.Ingredient SET stock=? WHERE ingredient_id=?", original, ingredient)

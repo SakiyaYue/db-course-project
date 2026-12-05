@@ -5,20 +5,7 @@
   <h1>订单 {{ order.order_id }}</h1>
   <p class="muted">{{ order.order_time }} · ￥{{ order.total_amount }} · <span class="status">{{ order.status }}</span></p>
 </section>
-<table class="table">
-  <thead><tr><th>明细</th><th>商品</th><th>数量</th><th>单价</th><th>小计</th></tr></thead>
-  <tbody>
-    {% for item in order['items'] %}
-      <tr>
-        <td>{{ item.item_id }}</td>
-        <td>{{ item.product_name_snapshot }}</td>
-        <td>{{ item.quantity }}</td>
-        <td>￥{{ item.unit_price }}</td>
-        <td>￥{{ item.sub_amount }}</td>
-      </tr>
-    {% endfor %}
-  </tbody>
-</table>
+{% include "order_pricing.html" %}
 <div class="columns">
   <section class="card">
     <h2>规格</h2>

@@ -101,7 +101,7 @@ def test_concurrent_same_token_commits_once_across_independent_sessions(app, dbo
     consumption = dict(dbo.execute("SELECT ingredient_id, SUM(amount) FROM dbo.OrderItemIngredient WHERE item_id IN (SELECT item_id FROM dbo.OrderItem WHERE order_id = ?) GROUP BY ingredient_id",order_id).fetchall())
     assert consumption
     for ingredient, stock in _stocks(dbo):
-        assert stock == before_stock[ingredient] - consumption.get(ingredient, 0)
+        assert stock == before_stock[ingredient]
     receipts = dbo.execute("SELECT COUNT(*) FROM teabar_auth.WebOrderRequest WHERE request_token = ?",token).fetchone()[0]
     assert receipts == 1
 

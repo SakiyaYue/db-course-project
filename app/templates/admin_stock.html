@@ -3,26 +3,37 @@
 {% block content %}
 {% set form_values = form_values|default({}) %}
 <h1>原料库存</h1>
+{% if auth.app_role == 'manager' %}
+<p><a href="{{ url_for('admin.restock_history') }}">查看补库流水</a></p>
+{% endif %}
+<form method="get" class="form-row">
+  <label>安全库存 <input type="number" name="safety_stock" min="0" step="0.01" value="{{ request.args.get('safety_stock', '0') }}" required></label>
+  <label>指定目标库存 <input type="number" name="target_stock" min="0" step="0.01" value="{{ request.args.get('target_stock', '') }}"></label>
+  <button>查询补货建议</button>
+</form>
 <table class="table">
-  <thead><tr><th>编号</th><th>名称</th><th>库存</th><th>单位</th><th>状态</th></tr></thead>
+  <thead><tr><th>编号</th><th>名称</th><th>库存</th><th>单位</th><th>状态</th><th>建议补货量</th></tr></thead>
   <tbody>
     {% for row in ingredients %}
-      <tr><td>{{ row.ingredient_id }}</td><td>{{ row.ingredient_name }}</td><td>{{ row.stock }}</td><td>{{ row.unit }}</td><td>{{ row.status }}</td></tr>
+      <tr><td>{{ row.ingredient_id }}</td><td>{{ row.ingredient_name }}</td><td>{{ row.stock }}</td><td>{{ row.unit }}</td><td>{{ row.status }}</td><td>{{ row.reorder_qty }}</td></tr>
     {% endfor %}
   </tbody>
 </table>
 <section class="card">
-  <h2>补库 / 盘点</h2>
+  <h2>库存调整</h2>
   <form method="post" action="{{ url_for('admin.adjust_stock') }}" class="form-row" data-confirm="确认调整库存？盘点会将库存设为填写的实际数量。">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label>原料编号 <input type="text" name="ingredient_id" value="{{ form_values.get('ingredient_id', '') }}" maxlength="10" required></label>
     <label>操作
       <select name="operation">
+        <option value="调整" {% if form_values.get('operation') == '调整' %}selected{% endif %}>调整（正数入库，负数出库）</option>
         <option value="补库" {% if form_values.get('operation') == '补库' %}selected{% endif %}>补库</option>
         <option value="盘点" {% if form_values.get('operation') == '盘点' %}selected{% endif %}>盘点</option>
       </select>
     </label>
-    <label>数量 <input type="number" name="amount" value="{{ form_values.get('amount', '') }}" min="0" max="99999999.99" step="0.01" required></label>
+    <label>数量 <input type="number" name="amount" value="{{ form_values.get('amount', '') }}" min="-99999999.99" max="99999999.99" step="0.01" required></label>
+    <label>经手员工编号 <input name="employee_id" maxlength="10" value="{{ form_values.get('employee_id', '') }}" required></label>
+    <label>原因 <input name="reason" maxlength="200" value="{{ form_values.get('reason', '') }}" required></label>
     <button type="submit" class="primary">提交</button>
   </form>
 </section>

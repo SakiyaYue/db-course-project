@@ -16,8 +16,8 @@
         <option value="false" {% if not payload.get('payment_succeeded', true) %}selected{% endif %}>付款失败（不创建订单）</option>
       </select>
     </label>
-    <p id="basket-total" class="price" aria-live="polite">预计合计：￥0.00</p>
-    <p class="muted">每单最多 20 条明细，每项 1–99 杯。最终金额和库存以提交结果为准。</p>
+    <p id="basket-total" class="price" aria-live="polite">折前合计：￥0.00</p>
+    <p class="muted">每单最多 20 条明细，每项 1–99 杯。付款时计算优惠，完成订单时扣减原料。</p>
     <button type="submit" class="primary" id="submit-order">提交订单</button>
     <noscript><p>请启用 JavaScript 后选择商品并提交订单。</p></noscript>
   </form>
@@ -49,7 +49,7 @@
       row.querySelector('.line-price').textContent = `基础价 ￥${(base/100).toFixed(2)} + 规格/加料 ￥${(extra/100).toFixed(2)}；小计 ￥${(amount/100).toFixed(2)}`;
       total += amount;
     }
-    document.getElementById('basket-total').textContent = '预计合计：￥' + (total / 100).toFixed(2);
+    document.getElementById('basket-total').textContent = '折前合计：￥' + (total / 100).toFixed(2);
   }
   function labeled(text, input, parent) {
     const label = document.createElement('label');

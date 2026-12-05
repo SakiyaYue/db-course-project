@@ -16,6 +16,7 @@ from .dao.common import health
 from .config import Config
 from .db import Database
 from .errors import AppError, translate_db_error
+from .receipt import receipt_pricing
 from .security import CSRF_KEY, csrf_token, current_auth, get_database, validate_csrf
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,6 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 def create_app(config: Config | None = None) -> Flask:
     app = Flask(__name__, static_folder="static", template_folder="templates")
+    app.jinja_env.filters["receipt_pricing"] = receipt_pricing
     cfg = config or Config.from_env(BASE_DIR / ".env")
     app.config.update(
         SECRET_KEY=cfg.secret_key,
