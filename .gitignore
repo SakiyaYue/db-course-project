@@ -26,6 +26,11 @@
 
 !/NEW-TODO/*
 !/NEW-TODO/A_相关文档/A-ai_log.md
+!/NEW-TODO/_B/*.md
+!/NEW-TODO/_B/验收证据/Phase3-B-verification.json
+!/NEW-TODO/_B/验收证据/Phase3-B-concurrency.json
+!/NEW-TODO/_B/验收证据/Phase3-AB-sql-pytest.xml
+!/NEW-TODO/_B/验收证据/Phase3-AB-permissions.jsonl
 
 # Local dependencies, tools, and generated results
 /.venv/

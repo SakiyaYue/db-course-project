@@ -1,6 +1,6 @@
 # Phase 3 组员 B 交接
 
-B 负责库存审计、订单完成校验、补货入库、窗口查询和分类递归。本阶段以 SQL Server 脚本交付。范围按 [B 待办](../../NEW-TODO/B-待办清单.md) 和 [A／B 对齐说明](../../NEW-TODO/AB-对齐说明.md)。
+B 负责库存审计、订单完成校验、补货入库、窗口查询和分类递归。本阶段以 SQL Server 脚本交付。范围按 [B 待办](../B-待办清单.md) 和 [A／B 对齐说明](../AB-对齐说明.md)。
 
 使用 A 的正式过程验收时，从 [Phase 3 A／B 联测](Phase3-AB-联测.md) 安装专用数据库。本页的独立安装步骤验证 B 模块。
 
@@ -77,7 +77,7 @@ B 在提交前调用 `teabar_api.usp_EndStockAudit @context_id`，嵌套调用�
 | 销售与分类 | 样例商品并列第 1，成交额均为 45。三个自然日的销售额为 30、0、60，累计为 30、30、90，三日均值为 14、14、30。空销售及日期边界通过。分类根、子、叶、缺失和成环结果符合预期。 |
 | 双会话重复入库 | 会话 80 持有测试单写事务，会话 81 出现 `LCK_M_U` 等待。80 提交后 81 收到 52957。P 只增加 5，从 15 到 20，单据只有一条补货审计。测试库 RCSI 关闭。 |
 
-独立 B 验收的执行日志保存在本地 `lab/local-results/Phase3-B-setup.txt`、`Phase3-B-verification.json`、`Phase3-B-sqlcmd.txt` 和 `Phase3-B-concurrency.json`。A 的正式过程、P／Q、状态、积分和审计见 [Phase 3 A／B 联测](Phase3-AB-联测.md)。C 的锁等待、隔离和死锁实验使用相同的 P/Q 夹具，按 [C 待办](../../NEW-TODO/C-待办清单.md) 留存会话证据。
+独立 B 验收的 [SQL 结果](验收证据/Phase3-B-verification.json) 和 [同单并发结果](验收证据/Phase3-B-concurrency.json) 随仓库交付。原始建库和 SQL 终端日志仍可在本地 `lab/local-results` 查阅。A 的正式过程、P／Q、状态、积分和审计见 [Phase 3 A／B 联测](Phase3-AB-联测.md)。C 的锁等待、隔离和死锁实验使用相同的 P/Q 夹具，按 [C 待办](../C-待办清单.md) 留存会话证据。
 
 安装 A 的正式迁移和业务过程后，重置夹具并运行 [verify_ab_integration.sql](../../database/phase3/role-b/verify_ab_integration.sql)。它使用正常会员和店长身份调用 A 的支付、完成和退款入口，核对付款快照、扣减顺序、重复完成、库存归零和不足、积分及旧单返库。测试专用触发器在观察到 A 扣库和 B 审计后制造故障，验证整个订单回滚。所有用例回滚到夹具初始状态。使用 B 测试适配列的库会返回 52960，正式联测以真实 A 过程的结果为准。
 

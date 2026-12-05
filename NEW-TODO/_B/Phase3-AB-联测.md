@@ -1,6 +1,6 @@
 # Phase 3 A／B SQL 联测交接
 
-联测以 `NEW-TODO` 的 A、B 待办及对齐说明为准。A 版本为 `332fadc`，B 版本为 `6fcbce3`，合入本地 `phase3_ab_integration`。A 的业务 SQL、Flask 路由及页面沿用交付版。B 提供新 SQL 接口，共享安装层对接分类、库存审计和成交金额。 [A／B 对齐说明](../../NEW-TODO/AB-对齐说明.md) · [A 实现方案](../../NEW-TODO/A_相关文档/A-实现方案.md) · [B 交接](Phase3-B-交接.md)
+联测以 `NEW-TODO` 的 A、B 待办及对齐说明为准。A 版本为 `332fadc`，B 联测前版本为 `6fcbce3`，联测实现提交为 `5ae5ce6`。A 的业务 SQL、Flask 路由及页面沿用交付版。B 提供新 SQL 接口，共享安装层对接分类、库存审计和成交金额。 [A／B 对齐说明](../AB-对齐说明.md) · [A 实现方案](../A_相关文档/A-实现方案.md) · [B 交接](Phase3-B-交接.md)
 
 ## 接口和事务边界
 
@@ -17,10 +17,10 @@
 在本分支的仓库根目录运行。使用与项目 README 相同的 Python 环境、SQL Server 和 ODBC 驱动。创建命令依次安装基线、v1.0、Web 账号、A 的正式迁移和 B 的 SQL 联接层。仅在 `TeabarDB_Phase3_AB_Test` 尚不存在时创建，已有联测库使用重放命令。
 
 ```bat
-python -B database/admin/prepare_test_database.py --database TeabarDB_Phase3_AB_Test --output ..\Phase3-AB-setup.jsonl
+python -B database/admin/prepare_test_database.py --database TeabarDB_Phase3_AB_Test --output ..\local-results\Phase3-AB-setup.jsonl
 set "TEABAR_TEST_DB=TeabarDB_Phase3_AB_Test"
-python -B -m pytest -q -rP -p no:cacheprovider -o junit_logging=system-out --junitxml=..\Phase3-AB-pytest.xml
-python -B database/admin/verify_web_permissions.py --database TeabarDB_Phase3_AB_Test --output ..\Phase3-AB-permissions.jsonl
+python -B -m pytest -q -rP -p no:cacheprovider -o junit_logging=system-out --junitxml=..\local-results\Phase3-AB-pytest.xml
+python -B database/admin/verify_web_permissions.py --database TeabarDB_Phase3_AB_Test --output ..\local-results\Phase3-AB-permissions.jsonl
 ```
 
 已有联测库可用 `python -B database/admin/install_phase3_ab.py` 重装 B 对象和共享视图。要选用命名实例或不同驱动，安装和权限检查传对应的 `--server`、`--driver`，应用连接使用相同实例和驱动。联装要求使用 A 的正式结构和专用数据库连接。
@@ -40,6 +40,6 @@ python -B database/admin/verify_web_permissions.py --database TeabarDB_Phase3_AB
 
 2026-12-05，本机 SQL Server 版本为 `17.0.1000.7`，联测库的 `READ_COMMITTED_SNAPSHOT` 关闭。v1.0 SQL 基线通过 184 项，联装后的全量 pytest 通过 255 项，包含 A 既有 Flask 路由及页面测试。重放安装器后，8 个 A／B pytest 用例全部通过，覆盖 24 个 SQL 脚本用例及独立连接的真实退款。数据库权限探针通过 26 项，使用 `EXECUTE AS USER` 模拟各角色。
 
-证据保存在本地 `lab/local-results`。建库及基线结果见 `Phase3-AB-setup.jsonl`，全量回归见 `Phase3-AB-pytest.xml`，联测见 `Phase3-AB-sql-pytest.xml`，权限结果见 `Phase3-AB-permissions.jsonl`。安装器重放及历史分类迁移等检查见 `Phase3-AB-reinstall.jsonl` 和 `Phase3-AB-install-checks.jsonl`。
+仓库内可查阅 [A／B 专项测试记录](验收证据/Phase3-AB-sql-pytest.xml) 和 [数据库权限探针](验收证据/Phase3-AB-permissions.jsonl)。本地 `lab/local-results` 还保留了基线、全量回归和安装器重放的原始输出。
 
-C 可沿用相同夹具和 SQL 入口开展两笔订单争抢库存、订单与补货写入等待、隔离及死锁实验，并整理 v2.0 发布材料。 [C 待办](../../NEW-TODO/C-待办清单.md)
+C 可沿用相同夹具和 SQL 入口开展两笔订单争抢库存、订单与补货写入等待、隔离及死锁实验，并整理 v2.0 发布材料。 [C 待办](../C-待办清单.md)
