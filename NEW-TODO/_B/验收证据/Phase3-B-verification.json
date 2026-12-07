@@ -1,0 +1,537 @@
+{
+  "fixture_reset.sql": [],
+  "fixture_setup.sql": [],
+  "verify_audit.sql": [
+    {
+      "columns": [
+        "ingredient_id",
+        "stock_before",
+        "stock_after",
+        "stock_delta",
+        "operation",
+        "actor_user",
+        "employee_id"
+      ],
+      "rows": [
+        [
+          "B3TQ",
+          "0.00",
+          "8.00",
+          "8.00",
+          "原料初始化",
+          "dbo",
+          null
+        ],
+        [
+          "B3TP",
+          "0.00",
+          "10.00",
+          "10.00",
+          "原料初始化",
+          "dbo",
+          null
+        ],
+        [
+          "B3TP",
+          "10.00",
+          "11.00",
+          "1.00",
+          "库存变更",
+          "dbo",
+          null
+        ],
+        [
+          "B3TQ",
+          "8.00",
+          "6.00",
+          "-2.00",
+          "库存变更",
+          "dbo",
+          null
+        ],
+        [
+          "B3TP",
+          "11.00",
+          "9.00",
+          "-2.00",
+          "库存变更",
+          "dbo",
+          null
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "audit.single-and-batch",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "ingredient_id",
+        "stock",
+        "unit"
+      ],
+      "rows": [
+        [
+          "B3TP",
+          "11.00",
+          "个"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "audit.phase2-adjustment-compatibility",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome",
+        "P_after_completion",
+        "Q_after_completion",
+        "points_delta"
+      ],
+      "rows": [
+        [
+          "order.contract-state-and-legacy",
+          "PASS",
+          8,
+          7,
+          30
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome",
+        "P_after_completion"
+      ],
+      "rows": [
+        [
+          "order.zero-balance",
+          "PASS",
+          0
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "order.repeat-rejected",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome",
+        "P",
+        "Q"
+      ],
+      "rows": [
+        [
+          "order.batch-rejection-and-rollback",
+          "PASS",
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "order.direct-and-unprocessed-rejected",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "order.wrong-total-and-missing-snapshot",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "audit.context-permissions",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "audit.invalid-employee",
+          "PASS"
+        ]
+      ]
+    }
+  ],
+  "verify_restock.sql": [
+    {
+      "columns": [
+        "restock_id",
+        "status",
+        "received_at"
+      ],
+      "rows": [
+        [
+          "B3TRADHOC",
+          "待入库",
+          null
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "restock_id",
+        "status",
+        "received_at"
+      ],
+      "rows": [
+        [
+          "B3TRST",
+          "已入库",
+          "2026-12-05 13:50:46"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome",
+        "P"
+      ],
+      "rows": [
+        [
+          "restock.commit",
+          "PASS",
+          15
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome",
+        "P"
+      ],
+      "rows": [
+        [
+          "restock.repeat",
+          "PASS",
+          15
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome",
+        "P",
+        "Q"
+      ],
+      "rows": [
+        [
+          "restock.failure-after-stock-write",
+          "PASS",
+          15,
+          8
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome",
+        "cases_checked"
+      ],
+      "rows": [
+        [
+          "restock.invalid-inputs",
+          "PASS",
+          6
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "restock.overflow-and-missing-order",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "restock_id",
+        "status",
+        "received_at"
+      ],
+      "rows": [
+        [
+          "B3TRWAIT",
+          "已入库",
+          "2026-12-05 13:50:46"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "restock.outer-rollback",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "restock.role-permissions",
+          "PASS"
+        ]
+      ]
+    }
+  ],
+  "verify_queries.sql": [
+    {
+      "columns": [
+        "category_id",
+        "parent_id",
+        "category_name",
+        "depth",
+        "category_path"
+      ],
+      "rows": [
+        [
+          "B3TC",
+          "B3TR",
+          "测试子分类",
+          1,
+          "/B3TR/B3TC/"
+        ],
+        [
+          "B3TG",
+          "B3TC",
+          "测试孙分类",
+          2,
+          "/B3TR/B3TC/B3TG/"
+        ],
+        [
+          "B3TX",
+          "B3TR",
+          "测试另一分支",
+          1,
+          "/B3TR/B3TX/"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "category.root-middle-leaf-missing",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "category.cycle-rejected",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "test_case",
+        "outcome"
+      ],
+      "rows": [
+        [
+          "window.invalid-range",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "sales_rank",
+        "product_id",
+        "product_name",
+        "cups_sold",
+        "sales_amount"
+      ],
+      "rows": [
+        [
+          1,
+          "B3TP",
+          "测试商品 P",
+          4,
+          "45.00"
+        ],
+        [
+          1,
+          "B3TQ",
+          "测试商品 Q",
+          3,
+          "45.00"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "sale_date",
+        "order_count",
+        "sales_amount",
+        "running_sales_amount"
+      ],
+      "rows": [
+        [
+          "2090-01-02",
+          1,
+          "30.00",
+          "30.00"
+        ],
+        [
+          "2090-01-03",
+          0,
+          "0.00",
+          "30.00"
+        ],
+        [
+          "2090-01-04",
+          2,
+          "60.00",
+          "90.00"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "sale_date",
+        "sales_amount",
+        "moving_average_3d"
+      ],
+      "rows": [
+        [
+          "2090-01-02",
+          "30.00",
+          "14.00"
+        ],
+        [
+          "2090-01-03",
+          "0.00",
+          "14.00"
+        ],
+        [
+          "2090-01-04",
+          "60.00",
+          "30.00"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "sales_rank",
+        "product_id",
+        "product_name",
+        "cups_sold",
+        "sales_amount"
+      ],
+      "rows": []
+    },
+    {
+      "columns": [
+        "sale_date",
+        "order_count",
+        "sales_amount",
+        "running_sales_amount"
+      ],
+      "rows": [
+        [
+          "2090-01-20",
+          0,
+          "0.00",
+          "0.00"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        "sale_date",
+        "sales_amount",
+        "moving_average_3d"
+      ],
+      "rows": [
+        [
+          "2090-01-20",
+          "0.00",
+          "0.00"
+        ]
+      ]
+    }
+  ],
+  "window.result_assertions": "PASS",
+  "window.date_boundaries": "PASS"
+}

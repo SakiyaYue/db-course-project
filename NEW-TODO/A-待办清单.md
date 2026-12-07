@@ -5,7 +5,7 @@
 - [x] 在 SQL Server v1.0 库上实现销售统计和库存调整存储过程，提交 [procedure.sql](../database/migrations/phase3-a/procedure.sql)。
 - [x] 实现补货量、销售汇总表值和折扣计算函数，提交 [function.sql](../database/migrations/phase3-a/function.sql)。在订单或明细中保存实际折扣和成交价。将应用中已有的对应业务逻辑迁入数据库，由应用调用数据库对象。
 - [x] 实现订单完成事务，提交 [order_transaction.sql](../database/migrations/phase3-a/order_transaction.sql)。在同一事务内校验待完成订单和明细、按商品汇总需求、扣减库存、核对金额并更新状态。若项目采用下单即完成，创建订单与明细也纳入该事务。
-- [ ] 与 B 确定订单状态、库存扣减入口，以及订单完成触发器的校验和执行顺序。与 B 一起准备商品 P、Q、订单和补货单的测试基线。
+- [x] 已与 B 对齐订单状态、库存扣减入口和订单完成触发器的校验顺序，并使用 P／Q、测试订单及补货单进行联测。[联测证据](_B/Phase3-AB-联测.md)
 - [x] 已准备供 C 复现的 [SQL 验收脚本](../database/regression/phase3-a.sql) 和 [ai_log、步骤与实测结果](A_相关文档/A-ai_log.md)。
 
 ## 验收标准
@@ -17,6 +17,4 @@
 
 ## 交接
 
-按 [A、B 开发对齐说明](AB-对齐说明.md) 实现订单事务并准备共用测试数据。
-
-A 的阶段三对象和 SQL Server Test/Verify 数据库实施已完成。商品主分类和库存审计的最终实现仍需与 B 联接，跨组联测通过后再把最终脚本、执行顺序和验证记录交给 C。
+商品主分类、成交金额和库存审计已完成 A／B 对接。订单完成、旧单退款、补货和回滚均已在专用库联测。安装顺序、共用测试数据和结果见 [A／B 联测交接](_B/Phase3-AB-联测.md)。C 的完整重放和并发验收见 [阶段三验收结果](../doc/阶段三/结果/README.md)。

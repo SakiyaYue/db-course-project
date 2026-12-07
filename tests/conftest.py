@@ -1,4 +1,4 @@
-"""pytest 共享夹具：固定连接独立的 TeabarDB_Phase2_Test，避免污染工作库。"""
+"""pytest 共享夹具：只连接明确允许的独立测试库。"""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 # Fail closed: integration fixtures must never target the source or demo database.
 _test_database = os.environ.get("TEABAR_TEST_DB", "TeabarDB_Phase2_Test")
-if _test_database != "TeabarDB_Phase2_Test":
-    raise RuntimeError("pytest 仅允许独立 TeabarDB_Phase2_Test，拒绝源库/工作库/其他目标")
+if _test_database not in {"TeabarDB_Phase2_Test", "TeabarDB_Phase3_AB_Test"}:
+    raise RuntimeError("pytest 仅允许 TeabarDB_Phase2_Test 或 TeabarDB_Phase3_AB_Test")
 os.environ["TEABAR_DB_NAME"] = _test_database
 os.environ.setdefault("TEABAR_SECRET_KEY", "pytest-insecure-key")
 

@@ -1,0 +1,15 @@
+{
+  "test": "restock.concurrent-same-document",
+  "result": "PASS",
+  "first_spid": 80,
+  "second_spid": 81,
+  "wait_type": "LCK_M_U",
+  "blocking_spid": 80,
+  "second_error": 52957,
+  "stock_before": "15.00",
+  "stock_after": "20.00",
+  "status": "已入库",
+  "received_at": "2026-12-05 13:52:26",
+  "audit_rows": 1,
+  "rcsi": false
+}

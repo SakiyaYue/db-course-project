@@ -44,7 +44,10 @@ from werkzeug.security import generate_password_hash
 DEFAULT_DRIVER = "ODBC Driver 18 for SQL Server"
 DEFAULT_SERVER = "localhost"
 DEFAULT_DATABASE = "TeabarDB_Phase2_Work"
-ALLOWED_DATABASES = {"TeabarDB_Phase2_Work", "TeabarDB_Phase2_Test", "TeabarDB_Phase2_Verify"}
+ALLOWED_DATABASES = {
+    "TeabarDB_Phase2_Work", "TeabarDB_Phase2_Test", "TeabarDB_Phase2_Verify", "TeabarDB_Phase3_B_Test",
+    "TeabarDB_Phase3_AB_Test",
+}
 
 APP_ROLE = "teabar_web_app"
 WEB_ROLES = ("teabar_customer", "teabar_member", "teabar_clerk", "teabar_manager")

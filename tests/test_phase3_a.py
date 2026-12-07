@@ -132,9 +132,18 @@ def test_sales_stats_date_filter(client, login):
 
 def test_category_discount_and_order_reduction_are_saved(client, login, dbo):
     original_price = dbo.execute("SELECT base_price FROM dbo.Product WHERE product_id='P001'").fetchval()
-    dbo.execute("UPDATE dbo.Product SET base_price=43.75 WHERE product_id='P001'")
-    dbo.execute("INSERT dbo.ProductDiscountCategory(product_id,category_id) VALUES('P001','TEST')")
+    shared_category = dbo.execute("SELECT COL_LENGTH('dbo.ProductCategory','discount_rate')").fetchval() is not None
+    original_category = None
+    if shared_category:
+        original_category = dbo.execute("SELECT category_id FROM dbo.Product WHERE product_id='P001'").fetchval()
     try:
+        dbo.execute("UPDATE dbo.Product SET base_price=43.75 WHERE product_id='P001'")
+        if shared_category:
+            dbo.execute("INSERT dbo.ProductCategory(category_id,category_name,discount_rate) "
+                        "VALUES ('A3PYDISC',N'测试优惠分类',0.80)")
+            dbo.execute("UPDATE dbo.Product SET category_id='A3PYDISC' WHERE product_id='P001'")
+        else:
+            dbo.execute("INSERT dbo.ProductDiscountCategory(product_id,category_id) VALUES('P001','TEST')")
         login("guesta")
         response = client.post(
             "/api/orders",
@@ -170,7 +179,11 @@ def test_category_discount_and_order_reduction_are_saved(client, login, dbo):
                                 "−￥1.66", "实付 ￥100.00", "共省 ￥31.25"):
                 assert explanation in html
     finally:
-        dbo.execute("DELETE dbo.ProductDiscountCategory WHERE product_id='P001'")
+        if shared_category:
+            dbo.execute("UPDATE dbo.Product SET category_id=? WHERE product_id='P001'", original_category)
+            dbo.execute("DELETE dbo.ProductCategory WHERE category_id='A3PYDISC'")
+        else:
+            dbo.execute("DELETE dbo.ProductDiscountCategory WHERE product_id='P001'")
         dbo.execute("UPDATE dbo.Product SET base_price=? WHERE product_id='P001'", original_price)
 
 

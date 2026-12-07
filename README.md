@@ -2,6 +2,10 @@
 
 数据库课程项目。应用使用 Flask、Jinja、pyodbc 和 SQL Server，支持顾客下单、会员积分、店员处理订单、店长维护库存与经营查询。支付采用模拟结果。
 
+## 阶段三 v2.0 验收
+
+第三阶段的完整联测库是 `TeabarDB_Phase3_AB_Test`。安装顺序、完整回归、双会话实验、验收证据和阶段报告见[阶段三复现与交付](doc/阶段三/README.md)。
+
 ## 安装与启动
 
 需要 Windows、Python 3.12、SQL Server、Microsoft ODBC Driver 18，以及具有建库权限的 Windows 账号。SQL 使用 OPENJSON，要求数据库兼容级别至少为 130。命令从仓库根目录运行。

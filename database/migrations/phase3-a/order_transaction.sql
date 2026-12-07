@@ -239,6 +239,8 @@ AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT OFF;
+    -- A procedure-owned BEGIN must open exactly one transaction.
+    SET IMPLICIT_TRANSACTIONS OFF;
     DECLARE @own_transaction BIT = CASE WHEN @@TRANCOUNT = 0 THEN 1 ELSE 0 END;
     IF @own_transaction = 1 BEGIN TRANSACTION;
     ELSE SAVE TRANSACTION role_operation;
