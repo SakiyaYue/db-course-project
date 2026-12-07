@@ -240,3 +240,36 @@ def test_ab_restock_commits_with_caller_implicit_transactions(ab_fixture, writer
         SELECT operation, stock_before, stock_after FROM teabar_api.vw_RestockHistory WHERE reference_id='B3TRIMP'
     """)[0] == [("补货入库", 10, 15)]
     print("隐式事务设置保持开启，已提交 P/Q=15/8，入库审计 1 条；重复入库被拒绝")
+
+
+@pytest.mark.parametrize("outer_transaction", [False, True], ids=["standalone", "caller-owned"])
+def test_ab_completion_with_caller_implicit_transactions(ab_fixture, writer, outer_transaction):
+    reader = ab_fixture
+    initial_points = points(reader)
+    try:
+        with as_user(writer, "web_manager"):
+            try:
+                if outer_transaction:
+                    run(writer, "BEGIN TRANSACTION")
+                run(writer, "SET IMPLICIT_TRANSACTIONS ON")
+                assert run(writer, """
+                    EXEC teabar_api.usp_AdvanceOrder 'B3TO',N'已完成';
+                    SELECT @@TRANCOUNT, @@OPTIONS & 2;
+                """)[-1] == [(int(outer_transaction), 2)]
+                if outer_transaction:
+                    run(writer, "ROLLBACK TRANSACTION")
+            finally:
+                run(writer, "IF @@TRANCOUNT > 0 ROLLBACK; SET IMPLICIT_TRANSACTIONS OFF")
+
+        expected = (("待取餐", "待扣减", 30), (10, 8), 0, 0) if outer_transaction else (
+            ("已完成", "已扣减", 30), (8, 7), 30, 2
+        )
+        order_row, inventory, added_points, audit_rows = expected
+        assert order(reader, "B3TO") == [order_row]
+        assert stock(reader) == inventory
+        assert points(reader) == initial_points + added_points
+        assert run(reader, """
+            SELECT COUNT(*) FROM dbo.StockAudit WHERE reference_id='B3TO' AND operation=N'订单扣减'
+        """)[0] == [(audit_rows,)]
+    finally:
+        run(reader, "UPDATE dbo.Member SET points=? WHERE member_id='M001'", initial_points)

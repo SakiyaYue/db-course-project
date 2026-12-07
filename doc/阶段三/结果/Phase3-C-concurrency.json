@@ -1,0 +1,2687 @@
+{
+  "database": "TeabarDB_Phase3_AB_Test",
+  "sessions": {
+    "A": {
+      "session_id": 88,
+      "database_name": "TeabarDB_Phase3_AB_Test",
+      "sql_server_version": "17.0.1000.7",
+      "rcsi": false,
+      "isolation_level": 2,
+      "implicit_transactions": 0
+    },
+    "B": {
+      "session_id": 92,
+      "database_name": "TeabarDB_Phase3_AB_Test",
+      "sql_server_version": "17.0.1000.7",
+      "rcsi": false,
+      "isolation_level": 2,
+      "implicit_transactions": 0
+    }
+  },
+  "cases": [
+    {
+      "case": "write_wait_commit",
+      "experiment": "write_wait",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.339+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.345+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.399+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "order_id": "C3TORDER",
+                "status": "已完成"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:46.407+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "lock_wait",
+          "time_utc": "2026-12-07T05:05:46.550+00:00",
+          "waiter": "B",
+          "blocker": "A",
+          "request": {
+            "session_id": 92,
+            "blocking_session_id": 88,
+            "wait_type": "LCK_M_U",
+            "wait_resource": "KEY: 9:72057594047889408 (787da217e1fc)",
+            "wait_time": 26
+          },
+          "inventory_locks": [
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "U",
+              "request_status": "WAIT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "PAGE",
+              "request_mode": "IU",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            }
+          ]
+        },
+        {
+          "step": "A2_commit",
+          "time_utc": "2026-12-07T05:05:46.550+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A2_commit",
+          "time_utc": "2026-12-07T05:05:46.551+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:46.557+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "restock_id": "C3TR",
+                "status": "已入库",
+                "received_at": "2026-12-07 13:05:47"
+              }
+            ],
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.559+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "13.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "已完成",
+              "stock_state": "已扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "已入库",
+              "received_at": "2026-12-07 13:05:47",
+              "ingredient_id": "C3TP",
+              "quantity": "5.00"
+            }
+          ],
+          "audit": [
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "10.00",
+              "stock_after": "8.00",
+              "stock_delta": "-2.00",
+              "operation": "订单扣减",
+              "reference_id": "C3TORDER",
+              "actor_user": "web_manager"
+            },
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "8.00",
+              "stock_after": "13.00",
+              "stock_delta": "5.00",
+              "operation": "补货入库",
+              "reference_id": "C3TR",
+              "actor_user": "web_manager"
+            }
+          ]
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.559+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.560+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "write_wait_rollback",
+      "experiment": "write_wait",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.569+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.569+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.571+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "order_id": "C3TORDER",
+                "status": "已完成"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:46.572+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "lock_wait",
+          "time_utc": "2026-12-07T05:05:46.590+00:00",
+          "waiter": "B",
+          "blocker": "A",
+          "request": {
+            "session_id": 92,
+            "blocking_session_id": 88,
+            "wait_type": "LCK_M_U",
+            "wait_resource": "KEY: 9:72057594047889408 (787da217e1fc)",
+            "wait_time": 0
+          },
+          "inventory_locks": [
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "U",
+              "request_status": "WAIT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "PAGE",
+              "request_mode": "IU",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            }
+          ]
+        },
+        {
+          "step": "A2_rollback",
+          "time_utc": "2026-12-07T05:05:46.591+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A2_rollback",
+          "time_utc": "2026-12-07T05:05:46.591+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:46.593+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "restock_id": "C3TR",
+                "status": "已入库",
+                "received_at": "2026-12-07 13:05:47"
+              }
+            ],
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.594+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "15.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "已入库",
+              "received_at": "2026-12-07 13:05:47",
+              "ingredient_id": "C3TP",
+              "quantity": "5.00"
+            }
+          ],
+          "audit": [
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "10.00",
+              "stock_after": "15.00",
+              "stock_delta": "5.00",
+              "operation": "补货入库",
+              "reference_id": "C3TR",
+              "actor_user": "web_manager"
+            }
+          ]
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.595+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.595+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "read_uncommitted",
+      "experiment": "dirty_read",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.608+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.616+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.622+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "restock_id": "C3TR",
+                "status": "已入库",
+                "received_at": "2026-12-07 13:05:47"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1_dirty",
+          "time_utc": "2026-12-07T05:05:46.631+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "B1_dirty",
+          "time_utc": "2026-12-07T05:05:46.633+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "15.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.633+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.634+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B2",
+          "time_utc": "2026-12-07T05:05:46.634+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "B2",
+          "time_utc": "2026-12-07T05:05:46.634+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "10.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.635+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.635+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.635+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "read_committed",
+      "experiment": "dirty_read",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.640+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.640+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.644+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "restock_id": "C3TR",
+                "status": "已入库",
+                "received_at": "2026-12-07 13:05:47"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1_committed",
+          "time_utc": "2026-12-07T05:05:46.644+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "lock_wait",
+          "time_utc": "2026-12-07T05:05:46.663+00:00",
+          "waiter": "B",
+          "blocker": "A",
+          "request": {
+            "session_id": 92,
+            "blocking_session_id": 88,
+            "wait_type": "LCK_M_S",
+            "wait_resource": "KEY: 9:72057594047889408 (787da217e1fc)",
+            "wait_time": 0
+          },
+          "inventory_locks": [
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "S",
+              "request_status": "WAIT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "OBJECT",
+              "request_mode": "IS",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "PAGE",
+              "request_mode": "IS",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            }
+          ]
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.663+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.665+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1_committed",
+          "time_utc": "2026-12-07T05:05:46.665+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "10.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B2",
+          "time_utc": "2026-12-07T05:05:46.665+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "B2",
+          "time_utc": "2026-12-07T05:05:46.666+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "10.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.667+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.667+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.667+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "read_committed_lock",
+      "experiment": "dirty_read",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.672+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.672+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:46.676+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "restock_id": "C3TR",
+                "status": "已入库",
+                "received_at": "2026-12-07 13:05:47"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1_lock",
+          "time_utc": "2026-12-07T05:05:46.677+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "lock_wait",
+          "time_utc": "2026-12-07T05:05:46.696+00:00",
+          "waiter": "B",
+          "blocker": "A",
+          "request": {
+            "session_id": 92,
+            "blocking_session_id": 88,
+            "wait_type": "LCK_M_S",
+            "wait_resource": "KEY: 9:72057594047889408 (787da217e1fc)",
+            "wait_time": 0
+          },
+          "inventory_locks": [
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "S",
+              "request_status": "WAIT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "OBJECT",
+              "request_mode": "IS",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "PAGE",
+              "request_mode": "IS",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            }
+          ]
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.696+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.697+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1_lock",
+          "time_utc": "2026-12-07T05:05:46.697+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "10.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B2",
+          "time_utc": "2026-12-07T05:05:46.697+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "B2",
+          "time_utc": "2026-12-07T05:05:46.698+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "10.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.698+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.698+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.699+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "read_committed_reread",
+      "experiment": "repeatable_read",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.703+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1_committed",
+          "time_utc": "2026-12-07T05:05:46.714+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1_committed",
+          "time_utc": "2026-12-07T05:05:46.714+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "10.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:46.716+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:46.718+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "restock_id": "C3TR",
+                "status": "已入库",
+                "received_at": "2026-12-07 13:05:47"
+              }
+            ],
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.719+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.719+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "15.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "A3",
+          "time_utc": "2026-12-07T05:05:46.719+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A3",
+          "time_utc": "2026-12-07T05:05:46.719+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.720+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "15.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "已入库",
+              "received_at": "2026-12-07 13:05:47",
+              "ingredient_id": "C3TP",
+              "quantity": "5.00"
+            }
+          ],
+          "audit": [
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "10.00",
+              "stock_after": "15.00",
+              "stock_delta": "5.00",
+              "operation": "补货入库",
+              "reference_id": "C3TR",
+              "actor_user": "web_manager"
+            }
+          ]
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.720+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.721+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "repeatable_read",
+      "experiment": "repeatable_read",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.726+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1_repeatable",
+          "time_utc": "2026-12-07T05:05:46.726+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1_repeatable",
+          "time_utc": "2026-12-07T05:05:46.727+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "10.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:46.727+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "lock_wait",
+          "time_utc": "2026-12-07T05:05:46.818+00:00",
+          "waiter": "B",
+          "blocker": "A",
+          "request": {
+            "session_id": 92,
+            "blocking_session_id": 88,
+            "wait_type": "LCK_M_X",
+            "wait_resource": "KEY: 9:72057594047889408 (787da217e1fc)",
+            "wait_time": 62
+          },
+          "inventory_locks": [
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "S",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "OBJECT",
+              "request_mode": "IS",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "PAGE",
+              "request_mode": "IS",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "CONVERT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "U",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            }
+          ]
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.819+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:46.819+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "stock": "10.00"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "A3",
+          "time_utc": "2026-12-07T05:05:46.819+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A3",
+          "time_utc": "2026-12-07T05:05:46.820+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:46.821+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "restock_id": "C3TR",
+                "status": "已入库",
+                "received_at": "2026-12-07 13:05:47"
+              }
+            ],
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.822+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "15.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "已入库",
+              "received_at": "2026-12-07 13:05:47",
+              "ingredient_id": "C3TP",
+              "quantity": "5.00"
+            }
+          ],
+          "audit": [
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "10.00",
+              "stock_after": "15.00",
+              "stock_delta": "5.00",
+              "operation": "补货入库",
+              "reference_id": "C3TR",
+              "actor_user": "web_manager"
+            }
+          ]
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.822+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:46.822+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "deadlock_reverse",
+      "experiment": "deadlock",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:46.826+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1_reverse",
+          "time_utc": "2026-12-07T05:05:46.833+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1_reverse",
+          "time_utc": "2026-12-07T05:05:46.836+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": []
+        },
+        {
+          "step": "B1_reverse",
+          "time_utc": "2026-12-07T05:05:46.844+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "B1_reverse",
+          "time_utc": "2026-12-07T05:05:46.847+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": []
+        },
+        {
+          "step": "A2_reverse",
+          "time_utc": "2026-12-07T05:05:46.847+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "lock_wait",
+          "time_utc": "2026-12-07T05:05:46.862+00:00",
+          "waiter": "A",
+          "blocker": "B",
+          "request": {
+            "session_id": 88,
+            "blocking_session_id": 92,
+            "wait_type": "LCK_M_X",
+            "wait_resource": "KEY: 9:72057594047889408 (939c31210b55)",
+            "wait_time": 0
+          },
+          "inventory_locks": [
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "WAIT",
+              "resource_description": "(939c31210b55)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(939c31210b55)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            }
+          ]
+        },
+        {
+          "step": "B2_reverse",
+          "time_utc": "2026-12-07T05:05:46.863+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "B2_reverse",
+          "time_utc": "2026-12-07T05:05:50.656+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "error",
+          "sqlstate": "40001",
+          "native_codes": [
+            1205
+          ],
+          "message": "('40001', '[40001] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]事务(进程 ID 92)与另一个进程被死锁在 锁 资源上，并且已被选作死锁牺牲品。请重新运行该事务。 (1205) (SQLExecDirectW)')"
+        },
+        {
+          "step": "A2_reverse",
+          "time_utc": "2026-12-07T05:05:50.656+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": []
+        },
+        {
+          "step": "A3",
+          "time_utc": "2026-12-07T05:05:50.657+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A3",
+          "time_utc": "2026-12-07T05:05:50.658+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:50.659+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "8.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "7.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": [
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "10.00",
+              "stock_after": "8.00",
+              "stock_delta": "-2.00",
+              "operation": "库存变更",
+              "reference_id": null,
+              "actor_user": "dbo"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock_before": "8.00",
+              "stock_after": "7.00",
+              "stock_delta": "-1.00",
+              "operation": "库存变更",
+              "reference_id": null,
+              "actor_user": "dbo"
+            }
+          ]
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:50.660+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:50.660+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "deadlock_ordered",
+      "experiment": "deadlock",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:50.666+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1_ordered",
+          "time_utc": "2026-12-07T05:05:50.667+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1_ordered",
+          "time_utc": "2026-12-07T05:05:50.670+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "order_id": "C3TMULTI",
+                "status": "已完成"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1_ordered",
+          "time_utc": "2026-12-07T05:05:50.671+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "lock_wait",
+          "time_utc": "2026-12-07T05:05:50.771+00:00",
+          "waiter": "B",
+          "blocker": "A",
+          "request": {
+            "session_id": 92,
+            "blocking_session_id": 88,
+            "wait_type": "LCK_M_U",
+            "wait_resource": "KEY: 9:72057594047889408 (787da217e1fc)",
+            "wait_time": 62
+          },
+          "inventory_locks": [
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(939c31210b55)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "U",
+              "request_status": "WAIT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "PAGE",
+              "request_mode": "IU",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            }
+          ]
+        },
+        {
+          "step": "A3",
+          "time_utc": "2026-12-07T05:05:50.772+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A3",
+          "time_utc": "2026-12-07T05:05:50.773+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1_ordered",
+          "time_utc": "2026-12-07T05:05:50.775+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "end",
+          "results": [
+            [
+              {
+                "restock_id": "C3TR",
+                "status": "已入库",
+                "received_at": "2026-12-07 13:05:51"
+              }
+            ],
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:50.777+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "13.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "12.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "已完成",
+              "stock_state": "已扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "已入库",
+              "received_at": "2026-12-07 13:05:51",
+              "ingredient_id": "C3TP",
+              "quantity": "5.00"
+            },
+            {
+              "restock_id": "C3TR",
+              "status": "已入库",
+              "received_at": "2026-12-07 13:05:51",
+              "ingredient_id": "C3TQ",
+              "quantity": "5.00"
+            }
+          ],
+          "audit": [
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "10.00",
+              "stock_after": "8.00",
+              "stock_delta": "-2.00",
+              "operation": "订单扣减",
+              "reference_id": "C3TMULTI",
+              "actor_user": "web_manager"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock_before": "8.00",
+              "stock_after": "7.00",
+              "stock_delta": "-1.00",
+              "operation": "订单扣减",
+              "reference_id": "C3TMULTI",
+              "actor_user": "web_manager"
+            },
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "8.00",
+              "stock_after": "13.00",
+              "stock_delta": "5.00",
+              "operation": "补货入库",
+              "reference_id": "C3TR",
+              "actor_user": "web_manager"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock_before": "7.00",
+              "stock_after": "12.00",
+              "stock_delta": "5.00",
+              "operation": "补货入库",
+              "reference_id": "C3TR",
+              "actor_user": "web_manager"
+            }
+          ]
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:50.777+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:50.778+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "oversell",
+      "experiment": "oversell",
+      "events": [
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:50.784+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "10.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": []
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:50.792+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A1",
+          "time_utc": "2026-12-07T05:05:50.795+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "order_id": "C3TSALE1",
+                "status": "已完成"
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:50.805+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "start"
+        },
+        {
+          "step": "lock_wait",
+          "time_utc": "2026-12-07T05:05:50.891+00:00",
+          "waiter": "B",
+          "blocker": "A",
+          "request": {
+            "session_id": 92,
+            "blocking_session_id": 88,
+            "wait_type": "LCK_M_U",
+            "wait_resource": "KEY: 9:72057594047889408 (787da217e1fc)",
+            "wait_time": 62
+          },
+          "inventory_locks": [
+            {
+              "request_session_id": 88,
+              "resource_type": "KEY",
+              "request_mode": "X",
+              "request_status": "GRANT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 88,
+              "resource_type": "PAGE",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "KEY",
+              "request_mode": "U",
+              "request_status": "WAIT",
+              "resource_description": "(787da217e1fc)",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "OBJECT",
+              "request_mode": "IX",
+              "request_status": "GRANT",
+              "resource_description": "",
+              "resource_associated_entity_id": 1909581841,
+              "object_name": "Ingredient",
+              "index_name": null
+            },
+            {
+              "request_session_id": 92,
+              "resource_type": "PAGE",
+              "request_mode": "IU",
+              "request_status": "GRANT",
+              "resource_description": "1:504",
+              "resource_associated_entity_id": 72057594047889408,
+              "object_name": "Ingredient",
+              "index_name": "PK_Ingredient"
+            }
+          ]
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:50.891+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "start"
+        },
+        {
+          "step": "A2",
+          "time_utc": "2026-12-07T05:05:50.893+00:00",
+          "session": "A",
+          "session_id": 88,
+          "action": "end",
+          "results": [
+            [
+              {
+                "transaction_count": 0
+              }
+            ]
+          ]
+        },
+        {
+          "step": "B1",
+          "time_utc": "2026-12-07T05:05:50.893+00:00",
+          "session": "B",
+          "session_id": 92,
+          "action": "error",
+          "sqlstate": "42000",
+          "native_codes": [
+            52016
+          ],
+          "message": "('42000', '[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]原料不可用或调整超出库存范围。 (52016) (SQLExecDirectW)')"
+        },
+        {
+          "step": "verified_state",
+          "time_utc": "2026-12-07T05:05:50.894+00:00",
+          "stock": [
+            {
+              "ingredient_id": "C3TP",
+              "stock": "4.00"
+            },
+            {
+              "ingredient_id": "C3TQ",
+              "stock": "8.00"
+            }
+          ],
+          "orders": [
+            {
+              "order_id": "C3TMULTI",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TORDER",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            },
+            {
+              "order_id": "C3TSALE1",
+              "status": "已完成",
+              "stock_state": "已扣减"
+            },
+            {
+              "order_id": "C3TSALE2",
+              "status": "待取餐",
+              "stock_state": "待扣减"
+            }
+          ],
+          "restock": [
+            {
+              "restock_id": "C3TR",
+              "status": "待入库",
+              "received_at": null,
+              "ingredient_id": null,
+              "quantity": null
+            }
+          ],
+          "audit": [
+            {
+              "ingredient_id": "C3TP",
+              "stock_before": "10.00",
+              "stock_after": "4.00",
+              "stock_delta": "-6.00",
+              "operation": "订单扣减",
+              "reference_id": "C3TSALE1",
+              "actor_user": "web_manager"
+            }
+          ]
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:50.895+00:00",
+          "session": "A",
+          "transaction_count": 0
+        },
+        {
+          "step": "transaction_count",
+          "time_utc": "2026-12-07T05:05:50.895+00:00",
+          "session": "B",
+          "transaction_count": 0
+        }
+      ],
+      "result": "PASS"
+    }
+  ],
+  "remaining_fixture_rows": 0,
+  "result": "PASS"
+}

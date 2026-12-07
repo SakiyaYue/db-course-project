@@ -23,7 +23,7 @@ python -B -m pytest -q -rP -p no:cacheprovider -o junit_logging=system-out --jun
 python -B database/admin/verify_web_permissions.py --database TeabarDB_Phase3_AB_Test --output ..\local-results\Phase3-AB-permissions.jsonl
 ```
 
-已有联测库可用 `python -B database/admin/install_phase3_ab.py` 重装 B 对象和共享视图。要选用命名实例或不同驱动，安装和权限检查传对应的 `--server`、`--driver`，应用连接使用相同实例和驱动。联装要求使用 A 的正式结构和专用数据库连接。
+已有联测库可用 `python -B database/admin/install_phase3_ab.py` 刷新 A 的订单过程、B 的对象和共享视图。要选用命名实例或不同驱动，安装器传对应的 `--server`、`--driver`，应用连接使用相同实例和驱动。联装要求使用 A 的正式结构和专用数据库连接。提交前的最新实测见 [C 的验收记录](../../doc/阶段三/结果/README.md)。
 
 只运行 SQL 联测及提交证据时，在相同环境下执行 `python -B -m pytest -q -rP -p no:cacheprovider tests/test_phase3_ab.py`。测试按用例装载及清理 `B3T` 保留编号，实际提交用例使用独立写连接和读连接，积分用例结束后恢复测试会员的初始积分。需要手工复现时，按 `fixture_reset.sql`、`fixture_setup.sql`、目标 `verify_*.sql` 的顺序运行。补货脚本会提交测试单，切换用例前重置夹具。 [SQL 入口](../../database/phase3/role-b/) · [pytest 联测入口](../../tests/test_phase3_ab.py)
 

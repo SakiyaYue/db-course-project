@@ -32,6 +32,8 @@ def install(conn):
                 @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=10000;
             IF @rc < 0 THROW 52950, N'无法取得 A/B 安装锁。', 1;
         """)
+        order_sql = ROOT / "database/migrations/phase3-a/order_transaction.sql"
+        execute(conn, order_sql.read_text(encoding="utf-8-sig"), order_sql.name, log)
         for name in ("schema.sql", "trigger.sql", "restock_transaction.sql",
                      "window_query.sql", "recursive_query.sql", "ab_compatibility.sql"):
             execute(conn, (scripts / name).read_text(encoding="utf-8-sig"), name, log)

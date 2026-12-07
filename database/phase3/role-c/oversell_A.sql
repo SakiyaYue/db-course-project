@@ -1,0 +1,15 @@
+-- STEP A1
+BEGIN TRANSACTION;
+EXECUTE AS USER = 'web_manager';
+BEGIN TRY
+    EXEC teabar_api.usp_AdvanceOrder 'C3TSALE1', N'已完成';
+    REVERT;
+END TRY
+BEGIN CATCH
+    REVERT;
+    THROW;
+END CATCH;
+GO
+-- STEP A2
+COMMIT TRANSACTION;
+SELECT @@TRANCOUNT AS transaction_count;
