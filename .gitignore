@@ -57,3 +57,8 @@
 node_modules/
 __pycache__/
 .pytest_cache/
+
+!/database/phase4/week16/requirements.txt
+!/doc/阶段四/第16周/data/*.csv
+!/doc/阶段四/第16周/figures/*.png
+!/doc/阶段四/第16周/第16周作业.zip

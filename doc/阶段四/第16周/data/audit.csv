@@ -1,0 +1,4 @@
+﻿run_id,status,dataset_version,error_message,products,ingredients,details
+5,SUCCESS,6e4908a617b46acf6d0032837bc82c8bb1e5f0bf37b99adbbfca65ef01c2582f,,4,9,36
+6,FAILED,week15-20261226,TEST: failure after product insert,0,0,0
+7,SUCCESS,6e4908a617b46acf6d0032837bc82c8bb1e5f0bf37b99adbbfca65ef01c2582f,,4,9,36

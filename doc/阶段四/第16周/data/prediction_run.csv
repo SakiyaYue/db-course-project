@@ -1,0 +1,2 @@
+﻿run_id,run_time,finished_at,prediction_date,train_start_date,train_end_date,dataset_version,model_name,model_version,status,error_message
+7,2026-12-27 17:12:37.801438,2026-12-27 17:12:38.094484,2026-12-27,2026-09-28,2026-12-26,6e4908a617b46acf6d0032837bc82c8bb1e5f0bf37b99adbbfca65ef01c2582f,LinearRegression-M1,w16-v1/sklearn-1.10.0,SUCCESS,
