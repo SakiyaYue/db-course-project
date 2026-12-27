@@ -1,0 +1,10 @@
+{
+  "id": "Q03",
+  "utc": "2026-12-26T16:10:40.080727+00:00",
+  "api": "chat",
+  "endpoint_sha256": "948f1ecb6b48f91adc4e110d0351cd172b16450e9936d358992e0dfad7b863f3",
+  "model": "deepseek-flash",
+  "response_model": "deepseek-flash",
+  "input_sha256": "fd4d260782c8c488b8bf7a98b557881919d8a512e1419caf13eb44a6e0aefa56",
+  "raw_sha256": "f478c15902ab6a8cac4021a608701c8ceb6433dbd11013de4d20fa2c85a0e58d"
+}

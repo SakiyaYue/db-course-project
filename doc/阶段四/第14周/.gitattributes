@@ -1,0 +1,2 @@
+# Keep the model response bytes identical to the hashes in the experiment records.
+deepseek-v[12]/raw/Q??.sql -text

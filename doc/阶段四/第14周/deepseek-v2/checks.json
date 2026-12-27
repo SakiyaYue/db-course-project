@@ -1,0 +1,193 @@
+{
+  "Q03_synthetic": {
+    "id": "Q03_synthetic",
+    "raw_sha256": "55a311080f43bf24013c64fcca5ae93d991c25e5a57c3d9aa6104b6ac9ac67dd",
+    "compiled": true,
+    "executed": true,
+    "columns": [
+      "order_id",
+      "order_time"
+    ],
+    "rows": [
+      [
+        "A",
+        "2026-10-04T10:00:00"
+      ],
+      [
+        "B",
+        "2026-10-04T11:00:00"
+      ],
+      [
+        "C",
+        "2026-10-04T12:00:00"
+      ]
+    ],
+    "transaction_depth": [
+      1,
+      0
+    ],
+    "sql": "-- 使用表：dbo.SalesOrder\n-- 关键条件：status 为排队中；按下单时间升序、订单号升序取前 3 单\nSELECT TOP (3)\n    order_id,\n    order_time\nFROM (VALUES ('A','2026-10-04T10:00:00',N'排队中'),('B','2026-10-04T11:00:00',N'排队中'),('C','2026-10-04T12:00:00',N'排队中'),('D','2026-10-04T12:00:00',N'排队中')) AS example(order_id,order_time,status)\nWHERE status = N'排队中'\nORDER BY order_time ASC, order_id ASC;"
+  },
+  "Q14_synthetic": {
+    "id": "Q14_synthetic",
+    "raw_sha256": "6d6ba9bbabc4cfdb30313a1e643ffa7e220ac112a902b086f01b1f9947977641",
+    "compiled": true,
+    "executed": true,
+    "columns": [
+      "avg_paid",
+      "above_count",
+      "above_sum"
+    ],
+    "rows": [
+      [
+        "8.00",
+        0,
+        "0.00"
+      ]
+    ],
+    "transaction_depth": [
+      1,
+      0
+    ],
+    "sql": "-- 使用表：dbo.SalesOrder\n-- 关键条件：仅统计状态为“已完成”且下单时间在 2026-10-04 至 2026-12-05（含首尾）的订单；按整单实付计算平均，并统计实付高于该平均值的订单及实收合计\nWITH CompletedOrders AS (\n    SELECT order_id, total_amount\n    FROM (VALUES ('A','2026-10-04T10:00:00',N'已完成',8.00),('B','2026-10-04T10:00:00',N'已完成',8.00)) AS example(order_id,order_time,status,total_amount)\n    WHERE status = N'已完成'\n      AND order_time >= '2026-10-04 00:00:00'\n      AND order_time < '2026-12-06 00:00:00'\n),\nStats AS (\n    SELECT AVG(total_amount) AS avg_paid\n    FROM CompletedOrders\n)\nSELECT CAST(ROUND(s.avg_paid, 2) AS decimal(10, 2)) AS avg_paid,\n       COUNT(CASE WHEN o.total_amount > s.avg_paid THEN 1 END) AS above_count,\n       CAST(ROUND(COALESCE(SUM(CASE WHEN o.total_amount > s.avg_paid THEN o.total_amount END), 0), 2) AS decimal(12, 2)) AS above_sum\nFROM Stats AS s\nLEFT JOIN CompletedOrders AS o ON 1 = 1\nGROUP BY s.avg_paid;"
+  },
+  "Q07_queue_v1": {
+    "id": "Q07_queue_v1",
+    "raw_sha256": "91c58415967174a1457544c7575f5852bef337c3b522f6d96d03b96aec0dc1a4",
+    "compiled": true,
+    "executed": true,
+    "columns": [
+      "order_id",
+      "order_time",
+      "status",
+      "item_id",
+      "product_name_snapshot",
+      "quantity",
+      "spec_text",
+      "addon_text",
+      "unit_price",
+      "sub_amount",
+      "product_discount",
+      "reduction_share",
+      "paid_amount",
+      "total_amount"
+    ],
+    "rows": [
+      [
+        "O0313CFF63",
+        "2026-12-05 13:09:12",
+        "排队中",
+        "IA551B9450",
+        "冰鲜柠檬水",
+        1,
+        "杯型：中杯；糖度：正常糖；温度：正常冰",
+        "未加料",
+        "6.00",
+        "6.00",
+        "0.60",
+        "0.00",
+        "5.40",
+        "5.40"
+      ]
+    ],
+    "transaction_depth": [
+      1,
+      0
+    ],
+    "sql": "-- 使用表：SalesOrder（核对订单归属）、OrderItem（饮品与数量、金额）、ItemSpec（规格快照）、ItemAddOn（加料快照）\n-- 关键条件：order_id='O0313CFF63' 且 member_id='M001'（仅限当前会员本人），按明细汇总规格与加料，金额取明细实付与整单实付\nWITH item_spec AS (\n    SELECT s.item_id,\n           STRING_AGG(CONCAT(s.spec_type, N'：', s.spec_name_snapshot), N'；')\n               WITHIN GROUP (ORDER BY s.spec_type) AS spec_text\n    FROM dbo.ItemSpec AS s\n    GROUP BY s.item_id\n),\nitem_addon AS (\n    SELECT a.item_id,\n           STRING_AGG(CONCAT(a.addon_name_snapshot, N'（', CONVERT(varchar(20), a.price_snapshot), N' 元/杯）'), N'；')\n               WITHIN GROUP (ORDER BY a.addon_name_snapshot) AS addon_text\n    FROM dbo.ItemAddOn AS a\n    GROUP BY a.item_id\n)\nSELECT o.order_id,\n       o.order_time,\n       o.status,\n       i.item_id,\n       i.product_name_snapshot,\n       i.quantity,\n       ISNULL(sp.spec_text, N'未选规格') AS spec_text,\n       ISNULL(ad.addon_text, N'未加料') AS addon_text,\n       i.unit_price,\n       i.sub_amount,\n       i.product_discount,\n       i.reduction_share,\n       i.paid_amount,\n       o.total_amount\nFROM dbo.SalesOrder AS o\nJOIN dbo.OrderItem AS i\n  ON i.order_id = o.order_id\nLEFT JOIN item_spec AS sp\n  ON sp.item_id = i.item_id\nLEFT JOIN item_addon AS ad\n  ON ad.item_id = i.item_id\nWHERE o.order_id = 'O0313CFF63'\n  AND o.member_id = 'M001'\nORDER BY i.item_id;"
+  },
+  "Q08_synthetic_v1": {
+    "id": "Q08_synthetic_v1",
+    "raw_sha256": "76583d0ffc3abdf2dca118f720704c51159a7baaf9bf584b17a9e648c213d985",
+    "compiled": true,
+    "executed": true,
+    "columns": [
+      "product_id",
+      "product_name",
+      "base_price",
+      "big_cup_delta",
+      "addon_name",
+      "addon_price",
+      "estimated_unit_price"
+    ],
+    "rows": [
+      [
+        "P003",
+        "椰果奶茶",
+        "7.00",
+        "2.00",
+        "小芋圆",
+        "0.50",
+        "9.50"
+      ],
+      [
+        "P003",
+        "椰果奶茶",
+        "7.00",
+        "2.00",
+        "加芋圆",
+        "1.00",
+        "10.00"
+      ]
+    ],
+    "transaction_depth": [
+      1,
+      0
+    ],
+    "sql": "-- 用到表：dbo.Product、dbo.ProductSpecification、dbo.Specification、dbo.AddOn\n-- 关键条件：商品在售且名称含“奶茶”，可选可用“大杯”杯型，芋圆加料可用，单杯当前价=基础价+大杯差价+加料价，且不超过10元\nWITH MilkTeaProduct AS (\n    SELECT p.product_id, p.product_name, p.base_price\n    FROM dbo.Product AS p\n    WHERE p.status = N'在售'\n      AND p.product_name LIKE N'%奶茶%'\n),\nBigCupSpec AS (\n    SELECT ps.product_id, ps.price_delta\n    FROM dbo.ProductSpecification AS ps\n    INNER JOIN dbo.Specification AS s\n        ON s.spec_id = ps.spec_id\n    WHERE ps.status = N'可用'\n      AND s.spec_type = N'杯型'\n      AND s.spec_name = N'大杯'\n),\nYuyuanAddon AS (\n    SELECT a.addon_id, a.addon_name, a.price\n    FROM (SELECT addon_id,addon_name,price,status FROM dbo.AddOn UNION ALL SELECT 'TESTA',N'小芋圆',CAST(0.50 AS decimal(10,2)),N'可用') AS a\n    WHERE a.status = N'可用'\n      AND a.addon_name LIKE N'%芋圆%'\n)\nSELECT\n    mp.product_id,\n    mp.product_name,\n    mp.base_price,\n    bc.price_delta AS big_cup_delta,\n    ya.addon_name,\n    ya.price AS addon_price,\n    CAST(mp.base_price + bc.price_delta + ya.price AS decimal(10,2)) AS estimated_unit_price\nFROM MilkTeaProduct AS mp\nINNER JOIN BigCupSpec AS bc\n    ON bc.product_id = mp.product_id\nCROSS JOIN YuyuanAddon AS ya\nWHERE mp.base_price + bc.price_delta + ya.price <= 10.00\nORDER BY estimated_unit_price, mp.product_id;"
+  },
+  "Q07_queue_v2": {
+    "id": "Q07_queue_v2",
+    "raw_sha256": "80b6d412c8bb6773b3f993711c8c4401a332dc019709b9af4ea44c400badba4c",
+    "compiled": true,
+    "executed": true,
+    "columns": [
+      "order_id",
+      "drink_name",
+      "quantity",
+      "spec_desc",
+      "addon_desc",
+      "item_paid_amount",
+      "order_paid_amount"
+    ],
+    "rows": [],
+    "transaction_depth": [
+      1,
+      0
+    ],
+    "sql": "-- 使用表：SalesOrder、OrderItem、ItemSpec、ItemAddOn\n-- 关键条件：order_id='O0313CFF63' 且 member_id='M001'，仅统计已完成订单；按明细汇总规格与加料，金额保留两位小数\nWITH SpecAgg AS (\n    SELECT\n        s.item_id,\n        STRING_AGG(CONVERT(nvarchar(max), s.spec_type + N'：' + s.spec_name_snapshot), N'，')\n            WITHIN GROUP (ORDER BY s.spec_type, s.spec_name_snapshot) AS spec_desc\n    FROM dbo.ItemSpec AS s\n    GROUP BY s.item_id\n),\nAddonAgg AS (\n    SELECT\n        a.item_id,\n        STRING_AGG(CONVERT(nvarchar(max), a.addon_name_snapshot), N'，')\n            WITHIN GROUP (ORDER BY a.addon_name_snapshot) AS addon_desc\n    FROM dbo.ItemAddOn AS a\n    GROUP BY a.item_id\n)\nSELECT\n    o.order_id,\n    oi.product_name_snapshot AS drink_name,\n    oi.quantity,\n    COALESCE(sa.spec_desc, N'无') AS spec_desc,\n    COALESCE(aa.addon_desc, N'无') AS addon_desc,\n    CAST(oi.paid_amount AS decimal(10,2)) AS item_paid_amount,\n    CAST(o.total_amount AS decimal(10,2)) AS order_paid_amount\nFROM dbo.SalesOrder AS o\nJOIN dbo.OrderItem AS oi\n    ON oi.order_id = o.order_id\nLEFT JOIN SpecAgg AS sa\n    ON sa.item_id = oi.item_id\nLEFT JOIN AddonAgg AS aa\n    ON aa.item_id = oi.item_id\nWHERE o.order_id = 'O0313CFF63'\n  AND o.member_id = 'M001'\n  AND o.status = N'已完成'\nORDER BY oi.item_id;"
+  },
+  "Q08_synthetic_v2": {
+    "id": "Q08_synthetic_v2",
+    "raw_sha256": "733646ad936750871b53097ec07668f28259a6bc8e6b4796a5170cc8eb85ff71",
+    "compiled": true,
+    "executed": true,
+    "columns": [
+      "product_id",
+      "product_name",
+      "base_price",
+      "spec_name",
+      "large_price_delta",
+      "addon_name",
+      "addon_price",
+      "combo_price"
+    ],
+    "rows": [
+      [
+        "P003",
+        "椰果奶茶",
+        "7.00",
+        "大杯",
+        "2.00",
+        "小芋圆",
+        "0.50",
+        "9.50"
+      ]
+    ],
+    "transaction_depth": [
+      1,
+      0
+    ],
+    "sql": "-- 使用表：dbo.Product、dbo.ProductSpecification、dbo.Specification、dbo.AddOn\n-- 关键条件：商品在售且商品名含“奶茶”，存在可用的杯型“大杯”规格与可用的芋圆加料，按当前基础价+大杯差价+加料价合计不超 10.00 元，按下单前菜单价计算并保留两位小数\nWITH TaroAddon AS (\n    SELECT TOP (1)\n        a.addon_id,\n        a.addon_name,\n        a.price\n    FROM (SELECT addon_id,addon_name,price,status FROM dbo.AddOn UNION ALL SELECT 'TESTA',N'小芋圆',CAST(0.50 AS decimal(10,2)),N'可用') AS a\n    WHERE a.status = N'可用'\n      AND a.addon_name LIKE N'%芋圆%'\n    ORDER BY a.price ASC, a.addon_id ASC\n),\nLargeCup AS (\n    SELECT\n        ps.product_id,\n        s.spec_name,\n        ps.price_delta\n    FROM dbo.ProductSpecification AS ps\n    INNER JOIN dbo.Specification AS s\n        ON s.spec_id = ps.spec_id\n       AND s.spec_type = N'杯型'\n    WHERE ps.status = N'可用'\n      AND s.spec_name = N'大杯'\n)\nSELECT\n    p.product_id,\n    p.product_name,\n    CAST(p.base_price AS decimal(12,2)) AS base_price,\n    lc.spec_name,\n    CAST(lc.price_delta AS decimal(12,2)) AS large_price_delta,\n    ta.addon_name,\n    CAST(ta.price AS decimal(12,2)) AS addon_price,\n    CAST(p.base_price + lc.price_delta + ta.price AS decimal(12,2)) AS combo_price\nFROM dbo.Product AS p\nINNER JOIN LargeCup AS lc\n    ON lc.product_id = p.product_id\nCROSS JOIN TaroAddon AS ta\nWHERE p.status = N'在售'\n  AND p.product_name LIKE N'%奶茶%'\n  AND p.base_price + lc.price_delta + ta.price <= 10.00\nORDER BY combo_price ASC, p.product_id ASC;"
+  }
+}

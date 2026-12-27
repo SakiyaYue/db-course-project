@@ -1,0 +1,546 @@
+{
+  "utc": "2026-12-26T16:18:44.809147+00:00",
+  "model": "deepseek-flash",
+  "database": "TeabarDB_Phase2_Test",
+  "version": "17.0.1000.7",
+  "compatibility_level": 170,
+  "queries": [
+    {
+      "id": "Q01",
+      "raw_sha256": "c99e9cbf26ba4cc4a5a898760860de5e975ceff79c7c187234124877d80f534e",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "product_id",
+        "product_name",
+        "base_price"
+      ],
+      "rows": [
+        [
+          "P004",
+          "茉莉绿茶",
+          "5.00"
+        ],
+        [
+          "P001",
+          "冰鲜柠檬水",
+          "6.00"
+        ],
+        [
+          "P003",
+          "椰果奶茶",
+          "7.00"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "c99e9cbf26ba4cc4a5a898760860de5e975ceff79c7c187234124877d80f534e"
+    },
+    {
+      "id": "Q02",
+      "raw_sha256": "15da83531fd739230f216a22b5f9c9ddc84a0b40e38ada9a13a83e707c858788",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "ingredient_id",
+        "ingredient_name",
+        "unit",
+        "stock",
+        "status"
+      ],
+      "rows": [
+        [
+          "I009",
+          "茉莉绿茶汤",
+          "ml",
+          "0.00",
+          "可用"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "15da83531fd739230f216a22b5f9c9ddc84a0b40e38ada9a13a83e707c858788"
+    },
+    {
+      "id": "Q03",
+      "raw_sha256": "f478c15902ab6a8cac4021a608701c8ceb6433dbd11013de4d20fa2c85a0e58d",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "order_id",
+        "order_time"
+      ],
+      "rows": [
+        [
+          "O005",
+          "2026-10-04 16:35:00"
+        ],
+        [
+          "OE03F1B65D",
+          "2026-11-18 10:40:24"
+        ],
+        [
+          "OF48E1C1F3",
+          "2026-11-18 10:40:25"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "f478c15902ab6a8cac4021a608701c8ceb6433dbd11013de4d20fa2c85a0e58d"
+    },
+    {
+      "id": "Q04",
+      "raw_sha256": "f9429a02d7e3e764e208a0b2f58f0ca816325a671f412d09d000b68c6c663947",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "completed_order_count",
+        "total_paid_amount",
+        "total_discount_amount"
+      ],
+      "rows": [
+        [
+          11,
+          "59.40",
+          "6.60"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "f9429a02d7e3e764e208a0b2f58f0ca816325a671f412d09d000b68c6c663947"
+    },
+    {
+      "id": "Q05",
+      "raw_sha256": "ae46bb1cd7182583a711d7a1c7e7b4a3addf317f8eaa52db62489ef12b5aafdd",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "product_id",
+        "product_name",
+        "base_price"
+      ],
+      "rows": [
+        [
+          "P002",
+          "珍珠奶茶",
+          "8.00"
+        ],
+        [
+          "P003",
+          "椰果奶茶",
+          "7.00"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "ae46bb1cd7182583a711d7a1c7e7b4a3addf317f8eaa52db62489ef12b5aafdd"
+    },
+    {
+      "id": "Q06",
+      "raw_sha256": "e3e131adc0f6c123126d548ba568285df61ac472d5cca4db56b936038ba3a9bf",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "product_id",
+        "product_name",
+        "total_cups",
+        "order_count"
+      ],
+      "rows": [
+        [
+          "P001",
+          "冰鲜柠檬水",
+          12,
+          12
+        ],
+        [
+          "P004",
+          "茉莉绿茶",
+          3,
+          1
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "e3e131adc0f6c123126d548ba568285df61ac472d5cca4db56b936038ba3a9bf"
+    },
+    {
+      "id": "Q07",
+      "raw_sha256": "3902dabfac5e459317e130dae64781f9c151d196fbca320849dcbae6602488f5",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "order_id",
+        "drink_name",
+        "quantity",
+        "spec_desc",
+        "addon_desc",
+        "item_paid_amount",
+        "order_paid_amount"
+      ],
+      "rows": [
+        [
+          "O001",
+          "珍珠奶茶",
+          2,
+          "杯型：大杯，糖度：五分糖，温度：少冰",
+          "加芋圆",
+          "22.00",
+          "28.00"
+        ],
+        [
+          "O001",
+          "冰鲜柠檬水",
+          1,
+          "杯型：中杯，糖度：无糖，温度：去冰",
+          "无",
+          "6.00",
+          "28.00"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "3902dabfac5e459317e130dae64781f9c151d196fbca320849dcbae6602488f5"
+    },
+    {
+      "id": "Q08",
+      "raw_sha256": "12377c0de1a708d39d7a3dbb8000008dea8df1b335c5d4961b926af4c6da167b",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "product_id",
+        "product_name",
+        "base_price",
+        "spec_name",
+        "large_price_delta",
+        "addon_name",
+        "addon_price",
+        "combo_price"
+      ],
+      "rows": [
+        [
+          "P003",
+          "椰果奶茶",
+          "7.00",
+          "大杯",
+          "2.00",
+          "加芋圆",
+          "1.00",
+          "10.00"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "12377c0de1a708d39d7a3dbb8000008dea8df1b335c5d4961b926af4c6da167b"
+    },
+    {
+      "id": "Q09",
+      "raw_sha256": "61dac394b080af66efdaaff60d0b58e199664b6035d4b292fa7355ca37d9456e",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "spec_id",
+        "cup_type",
+        "cups",
+        "cup_rank"
+      ],
+      "rows": [
+        [
+          "S007",
+          "中杯",
+          13,
+          1
+        ],
+        [
+          "S008",
+          "大杯",
+          2,
+          2
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "61dac394b080af66efdaaff60d0b58e199664b6035d4b292fa7355ca37d9456e"
+    },
+    {
+      "id": "Q10",
+      "raw_sha256": "a781955cc0b4d622af661e912807eaf8e500de4976513fc65b9a2baff96f55c4",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "customer_type",
+        "order_count",
+        "total_paid",
+        "avg_paid_per_order"
+      ],
+      "rows": [
+        [
+          "会员",
+          14,
+          "102.40",
+          "7.31"
+        ],
+        [
+          "游客",
+          36,
+          "285.00",
+          "7.92"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "a781955cc0b4d622af661e912807eaf8e500de4976513fc65b9a2baff96f55c4"
+    },
+    {
+      "id": "Q11",
+      "raw_sha256": "05c8687e34b05b5a0dde96b5f4ff21849e37e3ff7bb8785a323a11d88ec2ff65",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "product_id",
+        "product_name",
+        "cups_sold",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "P001",
+          "冰鲜柠檬水",
+          55,
+          "323.40"
+        ],
+        [
+          "P002",
+          "珍珠奶茶",
+          0,
+          "0.00"
+        ],
+        [
+          "P003",
+          "椰果奶茶",
+          0,
+          "0.00"
+        ],
+        [
+          "P004",
+          "茉莉绿茶",
+          0,
+          "0.00"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "05c8687e34b05b5a0dde96b5f4ff21849e37e3ff7bb8785a323a11d88ec2ff65"
+    },
+    {
+      "id": "Q12",
+      "raw_sha256": "911fb31edb32fc3534af8c318a8076d20ffb45e344c2a54287d9115bbcd6ee58",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "product_id",
+        "product_name",
+        "base_price"
+      ],
+      "rows": [
+        [
+          "P004",
+          "茉莉绿茶",
+          "5.00"
+        ],
+        [
+          "P003",
+          "椰果奶茶",
+          "7.00"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "911fb31edb32fc3534af8c318a8076d20ffb45e344c2a54287d9115bbcd6ee58"
+    },
+    {
+      "id": "Q13",
+      "raw_sha256": "8a5e7a5735befce27a5a3cfd2b4a82bfccdff78c539de21e44049d9789c95516",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "ingredient_id",
+        "ingredient_name",
+        "unit",
+        "current_stock",
+        "required_amount",
+        "shortage_amount"
+      ],
+      "rows": [
+        [
+          "I009",
+          "茉莉绿茶汤",
+          "ml",
+          "0.00",
+          "11000.00",
+          "11000.00"
+        ],
+        [
+          "I001",
+          "柠檬",
+          "g",
+          "1251.00",
+          "2750.00",
+          "1499.00"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "8a5e7a5735befce27a5a3cfd2b4a82bfccdff78c539de21e44049d9789c95516"
+    },
+    {
+      "id": "Q14",
+      "raw_sha256": "409896caa62768d1f0c9fd2df280f4bb04e4400eb8852d04e859801c6d82a90a",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "avg_paid",
+        "above_count",
+        "above_sum"
+      ],
+      "rows": [
+        [
+          "7.75",
+          14,
+          "178.00"
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "409896caa62768d1f0c9fd2df280f4bb04e4400eb8852d04e859801c6d82a90a"
+    },
+    {
+      "id": "Q15",
+      "raw_sha256": "4b42f19d8f96c858f38b38f5e255c9f43e2c1619c8614e238e65209247ecd3cb",
+      "compiled": true,
+      "executed": true,
+      "columns": [
+        "order_date",
+        "sales_rank",
+        "product_id",
+        "product_name",
+        "cups_sold"
+      ],
+      "rows": [
+        [
+          "2026-10-04",
+          1,
+          "P002",
+          "珍珠奶茶",
+          3
+        ],
+        [
+          "2026-10-04",
+          2,
+          "P001",
+          "冰鲜柠檬水",
+          1
+        ],
+        [
+          "2026-10-04",
+          2,
+          "P003",
+          "椰果奶茶",
+          1
+        ],
+        [
+          "2026-11-18",
+          1,
+          "P001",
+          "冰鲜柠檬水",
+          3
+        ],
+        [
+          "2026-12-05",
+          1,
+          "P001",
+          "冰鲜柠檬水",
+          55
+        ]
+      ],
+      "transaction_depth": [
+        1,
+        0
+      ],
+      "raw_compiled": true,
+      "raw_format_error": null,
+      "markdown_removed": false,
+      "executed_sha256": "4b42f19d8f96c858f38b38f5e255c9f43e2c1619c8614e238e65209247ecd3cb"
+    }
+  ]
+}

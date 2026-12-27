@@ -1,0 +1,85 @@
+{
+  "Q10": {
+    "sql": "SELECT IIF(member_id IS NULL,'guest','member'), COUNT(*),SUM(total_amount),CAST(AVG(total_amount) AS DECIMAL(12,2))\nFROM dbo.SalesOrder WHERE status=N'已完成' AND order_time>='20261004' AND order_time<'20261206' GROUP BY IIF(member_id IS NULL,'guest','member')",
+    "rows": [
+      [
+        "guest",
+        36,
+        "285.00",
+        "7.92"
+      ],
+      [
+        "member",
+        14,
+        "102.40",
+        "7.31"
+      ]
+    ]
+  },
+  "Q15": {
+    "sql": "SELECT CAST(o.order_time AS date),i.product_id,SUM(i.quantity),DENSE_RANK() OVER(PARTITION BY CAST(o.order_time AS date) ORDER BY SUM(i.quantity) DESC)\nFROM dbo.SalesOrder o JOIN dbo.OrderItem i ON i.order_id=o.order_id WHERE o.status=N'已完成' AND o.order_time>='20261004' AND o.order_time<'20261206' GROUP BY CAST(o.order_time AS date),i.product_id ORDER BY 1,4,2",
+    "rows": [
+      [
+        "2026-10-04",
+        "P002",
+        3,
+        1
+      ],
+      [
+        "2026-10-04",
+        "P001",
+        1,
+        2
+      ],
+      [
+        "2026-10-04",
+        "P003",
+        1,
+        2
+      ],
+      [
+        "2026-11-18",
+        "P001",
+        3,
+        1
+      ],
+      [
+        "2026-12-05",
+        "P001",
+        55,
+        1
+      ]
+    ]
+  },
+  "Q03_synthetic": {
+    "sql": "-- 使用表：dbo.SalesOrder（订单号、下单时间、订单状态）\n-- 关键条件：仅筛选 status = N'排队中' 的订单，按 order_time 升序取最早下单的三单（等待时间最长）；不以会员身份过滤\nSELECT TOP (3) WITH TIES\n    order_id,\n    order_time\nFROM (VALUES ('A','2026-10-04T10:00:00',N'排队中'),('B','2026-10-04T11:00:00',N'排队中'),('C','2026-10-04T12:00:00',N'排队中'),('D','2026-10-04T12:00:00',N'排队中')) AS example(order_id,order_time,status)\nWHERE status = N'排队中'\nORDER BY order_time ASC;",
+    "rows": [
+      [
+        "A",
+        "2026-10-04T10:00:00"
+      ],
+      [
+        "B",
+        "2026-10-04T11:00:00"
+      ],
+      [
+        "D",
+        "2026-10-04T12:00:00"
+      ],
+      [
+        "C",
+        "2026-10-04T12:00:00"
+      ]
+    ]
+  },
+  "Q14_synthetic": {
+    "sql": "-- 使用表：dbo.SalesOrder（仅此表）\n-- 关键条件：status = N'已完成'，order_time 在 2026-10-04 至 2026-12-05（含首尾两日）；以 total_amount 计算每单实付、平均值及超过平均值的订单金额合计\nWITH CompletedOrders AS (\n    SELECT\n        order_id,\n        total_amount\n    FROM (VALUES ('A','2026-10-04T10:00:00',N'已完成',8.00),('B','2026-10-04T10:00:00',N'已完成',8.00)) AS example(order_id,order_time,status,total_amount)\n    WHERE status = N'已完成'\n      AND order_time >= '2026-10-04 00:00:00'\n      AND order_time <  '2026-12-06 00:00:00'\n),\nAvgCompleted AS (\n    SELECT AVG(total_amount) AS avg_total_amount\n    FROM CompletedOrders\n)\nSELECT\n    a.avg_total_amount AS 平均每单实付,\n    COUNT(*) AS 超过平均数订单笔数,\n    ISNULL(SUM(o.total_amount), 0) AS 超过平均数订单实付合计\nFROM AvgCompleted AS a\nLEFT JOIN CompletedOrders AS o\n    ON o.total_amount > a.avg_total_amount\nGROUP BY a.avg_total_amount;",
+    "rows": [
+      [
+        "8.000000",
+        1,
+        "0.00"
+      ]
+    ]
+  }
+}
