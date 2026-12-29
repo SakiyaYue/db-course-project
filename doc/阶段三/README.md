@@ -50,7 +50,7 @@ python -B database/admin/verify_web_permissions.py --database TeabarDB_Phase3_AB
 
 | 内容 | 入口 |
 | --- | --- |
-| A 的过程、函数和订单事务 | [实现方案](../../NEW-TODO/A_相关文档/A-实现方案.md)、[SQL](../../database/migrations/phase3-a/)、[测试和人工核对记录](../../NEW-TODO/A_相关文档/A-ai_log.md) |
-| B 的触发器、窗口与递归查询、补货事务 | [B 交付与实测输出](../../NEW-TODO/_B/README.md)、[SQL](../../database/phase3/role-b/) |
+| A 的过程、函数和订单事务 | [SQL](../../database/migrations/phase3-a/)、[专项测试](../../tests/test_phase3_a.py) |
+| B 的触发器、窗口与递归查询、补货事务 | [SQL](../../database/phase3/role-b/) |
 | 双会话实验及验收证据 | [C 的脚本](../../database/phase3/role-c/)、[自动运行器](../../database/admin/verify_phase3_c.py)、[验收结果](结果/README.md) |
 | 阶段总结及 AI 使用 | [阶段报告](阶段报告.md)、[阶段三 AI 使用记录](ai_log.md) |

@@ -1,12 +1,18 @@
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 
+-- 第四阶段独立实验库使用自己的历史表，复用补货对象而不伪造 v1.0 版本标记。
 IF DB_NAME() = N'TeabarDB' OR NOT EXISTS (
     SELECT 1 FROM sys.extended_properties
     WHERE class = 0 AND name = N'TeabarDB.SchemaVersion'
       AND CONVERT(NVARCHAR(20), value) IN (N'1.0', N'2.0')
 )
-    THROW 52950, N'B 的结构迁移要求已安装 v1.0 的项目副本。', 1;
+   AND NOT (DB_NAME() = N'TeabarDB_Phase4_Test'
+            AND OBJECT_ID(N'dbo.DailyStock', N'U') IS NOT NULL
+            AND OBJECT_ID(N'dbo.prediction_run', N'U') IS NOT NULL
+            AND COL_LENGTH(N'dbo.SalesOrder', N'stock_state') IS NOT NULL
+            AND COL_LENGTH(N'dbo.OrderItem', N'paid_amount') IS NOT NULL)
+    THROW 52950, N'需要 v1.0 项目副本或已准备历史和预测表的第四阶段实验库。', 1;
 
 BEGIN TRANSACTION;
 

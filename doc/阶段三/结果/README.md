@@ -9,7 +9,7 @@
 | 数据库权限 | 26 项通过，使用 `EXECUTE AS USER` 模拟业务角色。[权限探针记录](Phase3-C-permissions.jsonl) |
 | C 双会话并发实验 | 10 个场景通过。两会话事务计数各为 0，C 的测试夹具剩余 0 行。[双会话完整记录](Phase3-C-concurrency.json) |
 
-A 的过程、函数和人工页面验证见 [A 交付记录](../../../NEW-TODO/A_相关文档/A-ai_log.md)。B 的触发器、窗口与递归结果、补货提交与回滚见 [B 原始 SQL 输出](../../../NEW-TODO/_B/验收证据/Phase3-B-verification.json)。合法完成、缺货、旧单退款、回滚和补货重复调用见 [A／B 联测记录](../../../NEW-TODO/_B/验收证据/Phase3-AB-sql-pytest.xml)。
+A 的过程、函数、B 的触发器与补货事务见[阶段三复现说明](../README.md)。联测用例见[专项测试](../../../tests/test_phase3_ab.py)。
 
 ## 订单完成的隐式事务复测
 
